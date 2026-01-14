@@ -5,7 +5,7 @@ body {
   font-family: $font-family-base;
 }
 h2 {
-  font-size: 4rem;
+  font-size: 2.5rem;
   font-family: $font-family-titles;
 }
 
@@ -13,26 +13,46 @@ h2 {
 // Product section
 //------------------------------------------------------
 .section-header {
-  background-image: url(/assets/icons/background-pattern.svg);
-  background-size: cover;
-  background-position: center;
-
-  padding: 2rem 3rem;
-  margin-bottom: 3rem;
+  background-color: $color-pink;
 
   .section-header-inner {
     display: grid;
     justify-content: center;
-  }
+    align-items: center;
+    text-align: center;
+    padding: 1rem 3rem 1rem 3rem;
 
-  h2 {
-    color: $color-light;
+    h2 {
+      color: $color-light;
+    }
+    p {
+      margin-top: 1rem;
+      color: $color-light;
+    }
+    .filter-area {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+
+      button {
+        border: none;
+        font-family: $font-family-base;
+        background-color: $color-blue;
+        color: $color-light;
+        border-radius: 30px;
+        padding: 0.5rem 1rem;
+      }
+    }
   }
-  p {
-    color: $color-light;
-    padding: 1.5rem 0 3rem 0;
-    max-width: 50rem;
-  }
+}
+.section-drip {
+  height: 180px;
+  background-image: url(/public/assets/images/background-drip.png);
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: cover;
 }
 
 .products-wrapper {
@@ -40,6 +60,7 @@ h2 {
   flex-wrap: wrap;
   justify-content: center;
   gap: 2rem;
+  margin-top: 2rem;
 
   h3 {
     color: $color-blue;
@@ -71,5 +92,44 @@ h2 {
   .product-card {
     list-style: none;
     margin-bottom: 2.5rem;
+  }
+}
+
+@media screen and (min-width: 620px) {
+  .section-header {
+    h2 {
+      font-size: 3rem;
+    }
+    p {
+      font-size: 1.2rem;
+      padding: 2.5rem 0 2.5rem 0;
+    }
+  }
+}
+@media screen and (min-width: 950px) {
+  .section-header {
+    h2 {
+      font-size: 4rem;
+    }
+    p {
+      font-size: 1.5rem;
+      padding: 3rem 0 4rem 0;
+    }
+    .filter-area {
+      button {
+        font-size: 1.2rem;
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .section-header {
+    h2 {
+      font-size: 5rem;
+    }
+    .filter-area {
+      margin-top: 0rem;
+    }
   }
 }
