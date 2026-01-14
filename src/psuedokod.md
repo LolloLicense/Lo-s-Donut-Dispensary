@@ -1,24 +1,26 @@
 # Produkter
 
 - products = [ { name, price, rating, category, images[] }, ... ]
-- Hämta DOM-referens
+- Hämta DOM+referens
 - productsEl = querySelector('#products')
-- Render-funktion
-- renderProducts(list)
-- clear productsEl
-- for each product in list
-- card = createProductCard(product)
-- append card to productsEl
-- Skapa produktkort
-- createProductCard(product)
-- skapa li (eller article)
-- skapa bild: img.src = product.images[0]
+- skapa li
+- skapa bild: 'asset/.....'
 - skapa titel: product.name
 - skapa meta: price, rating, category
-- skapa knapp: "Add" (lägg data-id product.id)
-- returnera noden
-- Init
-- renderProducts(products)
+
+<!-- INPUT FÖR ADDERA PRODUKT -->
+
+- skapa number input
+- skapa buttons som räknar upp / ner i input-number
+- skapa funktion för mina buttons i input
+- skapa koppling till varukorgen ( att valda antal / produkt hamnar i varukorg)
+<!-- FILTER -->
+
+* skapa filerknappar i html
+* koppla dem med variablar & queryselcetor i js
+* lägg på klick event på filetbtns
+* koppla ihop filtering med #products
+* skapa funktionen för filtrering
 
 # Varukorg
 
