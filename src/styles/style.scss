@@ -1,5 +1,3 @@
-@use 'reset';
-
-body {
-  background-color: yellow;
-}
+@use './reset';
+@use './variables';
+@use './main';

@@ -1,0 +1,44 @@
+@use './variables' as *;
+
+// Global styles
+body {
+  font-family: $font-family-base;
+  margin-inline: 2rem;
+}
+
+.products-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+
+  h3 {
+    color: $color-blue;
+  }
+  .product-price {
+    color: $color-peach;
+  }
+
+  img {
+    padding-bottom: 1.2rem;
+  }
+
+  .product-categories {
+    font-family: $font-family-small;
+    font-weight: 200;
+    color: $color-blue;
+  }
+  .product-meta {
+    display: flex;
+    flex-direction: column;
+    row-gap: 0.5rem;
+  }
+
+  .product-row {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .product-card {
+    list-style: none;
+    margin-bottom: 1.5rem;
+  }
+}
