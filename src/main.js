@@ -70,14 +70,14 @@ const products = [
     price: 1.6,
     rating: 4,
     category: 'Gluten free',
-    img: ['./assets/images/image-10.png']
+    img: ['../assets/images/image-10.png']
   },
   {
     name: 'Matcha Mood',
     price: 1.8,
     rating: 4,
     category: 'Vegan',
-    img: ['./assets/images/image-11.png']
+    img: ['../assets/images/image-11.png']
   },
   {
     name: 'Vanilla Bean Bites',
