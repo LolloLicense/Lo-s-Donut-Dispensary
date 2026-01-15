@@ -88,12 +88,30 @@ h2 {
   .product-meta {
     display: flex;
     flex-direction: column;
-    row-gap: 0.5rem;
+    row-gap: 1rem;
+  }
+  .star {
+    color: $color-pink;
+  }
+  .star svg {
+    fill: none;
+  }
+  .star--filled svg {
+    fill: currentColor;
+  }
+  .star--empty .star__path {
+    fill: none;
+  }
+  .star--filled .star__path {
+    fill: currentColor;
   }
 
   .product-row {
     display: flex;
     justify-content: space-between;
+  }
+  .product-row--top {
+    margin-bottom: 1rem;
   }
 
   .product-card {
