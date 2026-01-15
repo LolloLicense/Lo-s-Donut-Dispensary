@@ -21,10 +21,97 @@
     <title>Lo's Donut Dispensary</title>
   </head>
   <body>
-    <header></header>
+    <!-- Header -->
+    <header class="site-header">
+      <section class="site-header-inner">
+        <!-- Menubutton -->
+        <button class="menu-icon">
+          <svg width="33" height="26" viewBox="0 0 33 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M1.5 1.5H31.1837M1.5 12.6314H31.1837M1.5 23.7628H31.1837"
+              stroke="#D40A6F"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
 
+        <!-- Searchbar -->
+        <div class="search-bar">
+          <button class="search-icon" type="submit" aria-label="Search">
+            <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M36.5 36.5L24.8333 24.8333M28.7222 15.1111C28.7222 16.8985 28.3702 18.6685 27.6861 20.3199C27.0021 21.9712 25.9995 23.4717 24.7356 24.7356C23.4717 25.9995 21.9712 27.0021 20.3199 27.6861C18.6685 28.3702 16.8985 28.7222 15.1111 28.7222C13.3237 28.7222 11.5537 28.3702 9.90236 27.6861C8.25099 27.0021 6.75051 25.9995 5.4866 24.7356C4.22269 23.4717 3.22011 21.9712 2.53608 20.3199C1.85206 18.6685 1.5 16.8985 1.5 15.1111C1.5 11.5012 2.93402 8.03918 5.4866 5.4866C8.03918 2.93402 11.5012 1.5 15.1111 1.5C18.721 1.5 22.183 2.93402 24.7356 5.4866C27.2882 8.03918 28.7222 11.5012 28.7222 15.1111Z"
+                stroke="#D40A6F"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <form action="#" role="search" class="search">
+            <label for="site-search" class="sr-only">Search the site</label>
+            <input id="site-search" type="search" name="q" placeholder="Search.." />
+          </form>
+        </div>
+        <!-- Cart & Profile nav -->
+        <nav class="header-nav" aria-label="User actions">
+          <ul class="site-header-list">
+            <li>
+              <button class="profile-icon">
+                <svg width="26" height="33" viewBox="0 0 26 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M19.5714 8.16667C19.5714 9.93478 18.8791 11.6305 17.6467 12.8807C16.4143 14.131 14.7429 14.8333 13 14.8333C11.2571 14.8333 9.58568 14.131 8.3533 12.8807C7.12092 11.6305 6.42857 9.93478 6.42857 8.16667C6.42857 6.39856 7.12092 4.70286 8.3533 3.45262C9.58568 2.20238 11.2571 1.5 13 1.5C14.7429 1.5 16.4143 2.20238 17.6467 3.45262C18.8791 4.70286 19.5714 6.39856 19.5714 8.16667ZM13 19.8333C9.95001 19.8333 7.02494 21.0625 4.86827 23.2504C2.7116 25.4383 1.5 28.4058 1.5 31.5H24.5C24.5 28.4058 23.2884 25.4383 21.1317 23.2504C18.9751 21.0625 16.05 19.8333 13 19.8333Z"
+                    stroke="#D40A6F"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </li>
+            <li>
+              <button class="cart-icon">
+                <svg width="33" height="33" viewBox="0 0 33 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M1.5 1.5H4.83333L5.5 4.83333M5.5 4.83333H31.5L24.8333 18.1667H8.16667M5.5 4.83333L8.16667 18.1667M8.16667 18.1667L4.345 21.9883C3.295 23.0383 4.03833 24.8333 5.52333 24.8333H24.8333M24.8333 24.8333C23.9493 24.8333 23.1014 25.1845 22.4763 25.8096C21.8512 26.4348 21.5 27.2826 21.5 28.1667C21.5 29.0507 21.8512 29.8986 22.4763 30.5237C23.1014 31.1488 23.9493 31.5 24.8333 31.5C25.7174 31.5 26.5652 31.1488 27.1904 30.5237C27.8155 29.8986 28.1667 29.0507 28.1667 28.1667C28.1667 27.2826 27.8155 26.4348 27.1904 25.8096C26.5652 25.1845 25.7174 24.8333 24.8333 24.8333ZM11.5 28.1667C11.5 29.0507 11.1488 29.8986 10.5237 30.5237C9.89857 31.1488 9.05072 31.5 8.16667 31.5C7.28261 31.5 6.43477 31.1488 5.80964 30.5237C5.18452 29.8986 4.83333 29.0507 4.83333 28.1667C4.83333 27.2826 5.18452 26.4348 5.80964 25.8096C6.43477 25.1845 7.28261 24.8333 8.16667 24.8333C9.05072 24.8333 9.89857 25.1845 10.5237 25.8096C11.1488 26.4348 11.5 27.2826 11.5 28.1667Z"
+                    stroke="#D40A6F"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </section>
+    </header>
+    <!-- Main content -->
     <main>
       <div class="main-wrapper">
+        <section class="hero-section">
+          <div class="hero-section-inner">
+            <div class="hero-content">
+              <h1>Welcome to LO's Donut Dispensary</h1>
+              <p>
+                Scroll, click, and treat yourself to a home-delivered sugar rush. Explore our famous donut
+                flavors—neatly sorted for maximum craving control. You'll also find seasonal specials, catering options,
+                and a sprinkle of joyful merch.
+              </p>
+              <p class="hero-content-cta">
+                We deliver around the clock. For diner opening hours and pickup info, head
+                <a href="#" class="info-link">here</a>
+              </p>
+            </div>
+            <figure class="hero-logo">
+              <img src="public/assets/icons/logo-icon.svg" alt="" />
+            </figure>
+          </div>
+        </section>
+
+        <!-- WEB SHOP -->
         <section class="product-section">
           <div class="section-header">
             <div class="section-header-inner">
@@ -70,7 +157,7 @@
         </section>
       </div>
     </main>
-
+    <!-- Footer -->
     <footer></footer>
     <script type="module" src="/src/main.js"></script>
   </body>

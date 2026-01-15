@@ -16,9 +16,72 @@ h2 {
 //------------------------------------------------------
 // Header section
 //------------------------------------------------------
+.site-header {
+  .site-header-inner {
+    display: flex;
+    justify-content: space-between;
+    margin: 1.5rem 3rem;
+
+    button {
+      background-color: transparent;
+      border: none;
+    }
+
+    .search-bar {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      .search input {
+        border-radius: 30px;
+        border: 3px solid $color-pink;
+        font-family: $font-family-small;
+        padding: 0.5rem 3rem 0.5rem 1rem;
+      }
+    }
+    .site-header-list {
+      display: flex;
+      flex-direction: row;
+      gap: 1.5rem;
+    }
+  }
+}
 //------------------------------------------------------
 // HERO section
 //------------------------------------------------------
+.hero-section {
+  margin-block: 4rem;
+
+  .hero-section-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4rem;
+    .hero-content {
+      max-width: 610px;
+      h1 {
+        font-family: $font-family-titles;
+        font-size: 4rem;
+        line-height: 1.4;
+        color: $color-blue;
+      }
+      p {
+        color: $color-blue;
+        line-height: 1.5;
+      }
+      a {
+        color: $color-peach;
+        text-decoration: none;
+      }
+      .hero-content-cta {
+        padding-top: 1rem;
+      }
+    }
+    .hero-logo {
+      margin-left: -3.5rem;
+      margin-top: -5rem;
+    }
+  }
+}
 //------------------------------------------------------
 // Product section
 //------------------------------------------------------
@@ -70,8 +133,6 @@ h2 {
 //------------------------------------------------------
 .sort {
   position: relative;
-  margin-inline: 2rem;
-  margin-bottom: 1.5rem;
   margin: -4rem 1rem 3rem 1rem;
   display: inline-flex;
   justify-content: start;
