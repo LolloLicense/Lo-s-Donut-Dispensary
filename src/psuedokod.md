@@ -1,6 +1,7 @@
 # Produkter
 
-- products = [ { name, price, rating, category, images[] }, ... ]
+:white_check_mark: products = [ { name, price, rating, category, images[] }, ... ]
+
 - Hämta DOM+referens
 - productsEl = querySelector('#products')
 - skapa li
