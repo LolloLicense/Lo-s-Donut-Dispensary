@@ -14,6 +14,12 @@ h2 {
 }
 
 //------------------------------------------------------
+// Header section
+//------------------------------------------------------
+//------------------------------------------------------
+// HERO section
+//------------------------------------------------------
+//------------------------------------------------------
 // Product section
 //------------------------------------------------------
 .section-header {
@@ -33,14 +39,14 @@ h2 {
       margin-top: 1rem;
       color: $color-light;
     }
-    .filter-area {
+    .filter-btns {
       display: flex;
       justify-content: center;
       gap: 1rem;
       flex-wrap: wrap;
       margin-top: 2rem;
 
-      button {
+      .filterbtn {
         border: none;
         font-family: $font-family-base;
         background-color: $color-blue;
@@ -59,7 +65,47 @@ h2 {
   background-size: cover;
   margin-top: -0.2rem;
 }
+//------------------------------------------------------
+// Sort button
+//------------------------------------------------------
+.sort {
+  position: relative;
+  margin-inline: 2rem;
+  margin-bottom: 1.5rem;
+  margin: -4rem 1rem 3rem 1rem;
+  display: inline-flex;
+  justify-content: start;
+  align-items: center;
+  gap: 1rem;
+  color: $color-blue;
+  font-family: $font-family-small;
+  font-weight: 500;
+  text-transform: uppercase;
 
+  .sort-menu {
+    position: absolute;
+    left: 110%;
+    padding: 1rem;
+    z-index: 999;
+    button {
+      background-color: transparent;
+      border: none;
+      font-family: $font-family-small;
+      font-weight: 500;
+      font-size: 1rem;
+      text-transform: uppercase;
+      color: $color-blue;
+    }
+  }
+
+  .sortbtn {
+    background-color: transparent;
+    border: none;
+  }
+}
+//------------------------------------------------------
+// Productslist
+//------------------------------------------------------
 .products-wrapper {
   display: flex;
   flex-wrap: wrap;
@@ -82,7 +128,7 @@ h2 {
 
   .product-categories {
     font-family: $font-family-small;
-    font-weight: 200;
+    font-weight: 300;
     color: $color-blue;
   }
   .product-meta {
@@ -90,6 +136,7 @@ h2 {
     flex-direction: column;
     row-gap: 1rem;
   }
+  // Raiting stars
   .star {
     color: $color-pink;
   }
@@ -113,10 +160,45 @@ h2 {
   .product-row--top {
     margin-bottom: 1rem;
   }
+  .product-row--bottom {
+    display: flex;
+    align-items: center;
+  }
 
   .product-card {
     list-style: none;
     margin-bottom: 2.5rem;
+  }
+  //Quantity
+  .qty {
+    border: 2px solid $color-blue;
+    border-radius: 5px;
+    padding: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    .qty__input {
+      border: none;
+      padding: 0;
+      place-items: center;
+      color: $color-blue;
+      font-family: $font-family-base;
+    }
+    /* Chrome / Safari / Edge */
+    .qty__input::-webkit-outer-spin-button,
+    .qty__input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    /* Firefox */
+    .qty__input[type='number'] {
+      -moz-appearance: textfield;
+    }
+    .qty__btn {
+      border: none;
+      background-color: transparent;
+      line-height: 0;
+    }
   }
 }
 
