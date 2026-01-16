@@ -3,25 +3,32 @@
 // Global styles
 body {
   font-family: $font-family-base;
-  max-width: 108rem;
-  margin: 0 auto;
-  border: 4px solid $color-pink;
+}
+
+h1,
+h2,
+h5 {
+  font-family: $font-family-titles;
+  text-transform: uppercase;
 }
 
 h2 {
-  font-size: 2.5rem;
+  font-size: $fs-h2;
   font-family: $font-family-titles;
+}
+p {
+  line-height: 1.5;
 }
 
 //------------------------------------------------------
 // Header section
 //------------------------------------------------------
 .site-header {
+  margin: 1rem 1rem;
   .site-header-inner {
     display: flex;
     justify-content: space-between;
-    margin: 1.5rem 3rem;
-
+    align-items: center;
     button {
       background-color: transparent;
       border: none;
@@ -33,9 +40,9 @@ h2 {
       align-items: center;
       .search input {
         border-radius: 30px;
-        border: 3px solid $color-pink;
+        border: 2px solid $color-pink;
         font-family: $font-family-small;
-        padding: 0.5rem 3rem 0.5rem 1rem;
+        padding: 0.5rem 1rem 0.5rem 1rem;
       }
     }
     .site-header-list {
@@ -49,24 +56,31 @@ h2 {
 // HERO section
 //------------------------------------------------------
 .hero-section {
-  margin-block: 4rem;
+  margin-block: 2rem;
 
   .hero-section-inner {
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 4rem;
+    flex-direction: column;
+    margin-inline: 1rem;
+    .hero-logo {
+      display: inline-flex;
+      margin: 0;
+      padding: 0;
+    }
     .hero-content {
       max-width: 610px;
       h1 {
         font-family: $font-family-titles;
-        font-size: 4rem;
+        font-size: $fs-h1;
         line-height: 1.4;
         color: $color-blue;
+        margin: 0 0 0 0.75rem;
       }
       p {
         color: $color-blue;
-        line-height: 1.5;
+        margin: 0.75rem 0 0 0.75rem;
       }
       a {
         color: $color-peach;
@@ -76,16 +90,12 @@ h2 {
         padding-top: 1rem;
       }
     }
-    .hero-logo {
-      margin-left: -3.5rem;
-      margin-top: -5rem;
-    }
   }
 }
 //------------------------------------------------------
 // Product section
 //------------------------------------------------------
-.section-header {
+.product-section-header {
   background-color: $color-pink;
 
   .section-header-inner {
@@ -101,6 +111,7 @@ h2 {
     p {
       margin-top: 1rem;
       color: $color-light;
+      max-width: 800px;
     }
     .filter-btns {
       display: flex;
@@ -252,9 +263,9 @@ h2 {
       margin: 0;
     }
     /* Firefox */
-    .qty__input[type='number'] {
-      -moz-appearance: textfield;
-    }
+    // .qty__input[type='number'] {
+    //   -moz-appearance: textfield;
+    // }
     .qty__btn {
       border: none;
       background-color: transparent;
@@ -263,24 +274,32 @@ h2 {
   }
 }
 
+.section-drip--bottom {
+  height: 180px;
+  background-image: url(/assets/images/background-drip.png);
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: cover;
+  margin-top: -0.2rem;
+
+  transform: rotate(180deg);
+}
+
 @media screen and (min-width: 620px) {
+  .hero-section .hero-section-inner {
+    flex-direction: row;
+    align-items: center;
+  }
+
   .section-header {
-    h2 {
-      font-size: 3rem;
-    }
     p {
-      font-size: 1.2rem;
       padding: 1.5rem 0 1.5rem 0;
     }
   }
 }
 @media screen and (min-width: 950px) {
   .section-header {
-    h2 {
-      font-size: 4rem;
-    }
     p {
-      font-size: 1.5rem;
       padding: 2rem 0 2rem 0;
     }
     .filter-area {
@@ -293,9 +312,6 @@ h2 {
 
 @media screen and (min-width: 1200px) {
   .section-header {
-    h2 {
-      font-size: 5rem;
-    }
     .filter-area {
       margin-top: 0rem;
     }

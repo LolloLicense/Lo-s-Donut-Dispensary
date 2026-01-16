@@ -128,7 +128,13 @@ const sortMenu = document.querySelector('.sort-menu');
 //------------------------------------------------------
 sortBtn.addEventListener('click', () => {
   sortMenu.hidden = !sortMenu.hidden;
+  sortBtn.setAttribute('aria-expanded', String(!sortMenu.hidden));
 });
+//------------------------------------------------------
+// SORT titel-label
+//------------------------------------------------------
+const sortLabel = document.querySelector('#sortLabel');
+sortLabel.textContent = ''; // empty by defaul
 
 //------------------------------------------------------
 // Sort BY Buttons
@@ -136,20 +142,34 @@ sortBtn.addEventListener('click', () => {
 const sortByNameBtn = document.querySelector('#sortByNameBtn');
 const sortByPriceBtn = document.querySelector('#sortByPriceBtn');
 const sortByRatingBtn = document.querySelector('#sortByRatingBtn');
+const sortByCategoryBtn = document.querySelector('#sortByCategoryBtn');
+const sortResetBtn = document.querySelector('#sortResetBtn');
 //------------------------------------------------------
 // Sort Event handler
 //------------------------------------------------------
 sortByNameBtn.addEventListener('click', () => {
   handleSortByName();
+  setSortLabel('A-Z');
   closeSortMenu();
 });
 sortByPriceBtn.addEventListener('click', () => {
   handleSortByPrice();
+  setSortLabel('Price');
   closeSortMenu();
 });
-
 sortByRatingBtn.addEventListener('click', () => {
   handleSortByRating();
+  setSortLabel('Rating');
+  closeSortMenu();
+});
+sortByCategoryBtn.addEventListener('click', () => {
+  handleSortByCategory();
+  setSortLabel('Category');
+  closeSortMenu();
+});
+sortResetBtn.addEventListener('click', () => {
+  filteredProducts = Array.from(products);
+  printProducts();
   closeSortMenu();
 });
 
@@ -171,6 +191,12 @@ function handleGlutenFreeFilterClick() {
 function handlefullMontyFilterClick() {
   filteredProducts = products.filter(product => product.category === 'Full Monty');
   printProducts();
+}
+//------------------------------------------------------
+// Functions for SORT titel-label
+//------------------------------------------------------
+function setSortLabel(text) {
+  sortLabel.textContent = text;
 }
 //------------------------------------------------------
 // Functions for SORT handler
@@ -197,6 +223,23 @@ function handleSortByRating() {
   filteredProducts.sort((product1, product2) => product2.rating - product1.rating);
   printProducts();
 }
+//Category - Alfabeticly
+function handleSortByCategory() {
+  filteredProducts.sort((a, b) => {
+    const aCat = a.category.toLocaleUpperCase();
+    const bCat = b.category.toLocaleUpperCase();
+    if (aCat < bCat) return -1;
+    if (aCat > bCat) return 1;
+
+    const aName = a.name.toLocaleUpperCase();
+    const bName = b.name.toLocaleUpperCase();
+    if (aName < bName) return -1;
+    if (aName > bName) return 1;
+    return 0;
+  });
+  printProducts();
+}
+
 //------------------------------------------------------
 // Functions for SORT meny CLOSE
 //------------------------------------------------------
