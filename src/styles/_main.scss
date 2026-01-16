@@ -7,17 +7,28 @@ body {
 
 h1,
 h2,
-h5 {
+h5,
+h6 {
   font-family: $font-family-titles;
   text-transform: uppercase;
 }
 
 h2 {
   font-size: $fs-h2;
-  font-family: $font-family-titles;
+}
+h6 {
+  font-size: $fs-h5;
 }
 p {
   line-height: 1.5;
+}
+button {
+  border: none;
+  font-family: $font-family-base;
+  border-radius: 30px;
+  padding: 0.5rem 1rem;
+  background-color: $color-blue;
+  color: $color-light;
 }
 
 //------------------------------------------------------
@@ -103,7 +114,7 @@ p {
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 1rem 3rem 1rem 3rem;
+    padding: 2rem 3rem 1rem 3rem;
 
     h2 {
       color: $color-light;
@@ -119,15 +130,6 @@ p {
       gap: 1rem;
       flex-wrap: wrap;
       margin-top: 2rem;
-
-      .filterbtn {
-        border: none;
-        font-family: $font-family-base;
-        background-color: $color-blue;
-        color: $color-light;
-        border-radius: 30px;
-        padding: 0.5rem 1rem;
-      }
     }
   }
 }
@@ -285,12 +287,27 @@ p {
   transform: rotate(180deg);
 }
 
-@media screen and (min-width: 620px) {
-  .hero-section .hero-section-inner {
-    flex-direction: row;
-    align-items: center;
+//------------------------------------------------------
+// Promo section
+//------------------------------------------------------
+.promo {
+  margin: 2rem 1rem;
+  .promo-inner {
+    h5 {
+      font-size: $fs-h5;
+      color: $color-pink;
+      margin: 0 1rem 1rem 0;
+      max-width: 630px;
+    }
+    .promo-cta {
+      display: inline-flex;
+      gap: 1.5rem;
+      margin-block: 1rem;
+    }
   }
+}
 
+@media screen and (min-width: 620px) {
   .section-header {
     p {
       padding: 1.5rem 0 1.5rem 0;
@@ -307,6 +324,24 @@ p {
         font-size: 1.2rem;
       }
     }
+  }
+  .hero-section .hero-section-inner {
+    flex-direction: row;
+    align-items: center;
+    flex-direction: row-reverse;
+
+    .hero-logo {
+      margin: -190px 0 0 -40px;
+    }
+  }
+  .promo {
+    margin: 3rem 1rem;
+  }
+  .promo-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8rem;
   }
 }
 

@@ -170,6 +170,7 @@ sortByCategoryBtn.addEventListener('click', () => {
 sortResetBtn.addEventListener('click', () => {
   filteredProducts = Array.from(products);
   printProducts();
+  setSortLabel('');
   closeSortMenu();
 });
 
