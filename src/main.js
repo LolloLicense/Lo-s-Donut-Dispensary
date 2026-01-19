@@ -105,19 +105,21 @@ const productsListing = document.querySelector('#products ul');
 //------------------------------------------------------
 // Filter Buttons
 //------------------------------------------------------
-const veganFilterbtn = document.querySelector('#veganFilterBtn');
-const glutenFreeFilterbtn = document.querySelector('#glutenFreeFilterBtn');
-const fullMontyFilterbtn = document.querySelector('#fullMontyFilterBtn');
-const showAllFilterbtn = document.querySelector('#showAllFilterBtn');
+const veganFilterBtn = document.querySelector('#veganFilterBtn');
+const glutenFreeFilterBtn = document.querySelector('#glutenFreeFilterBtn');
+const fullMontyFilterBtn = document.querySelector('#fullMontyFilterBtn');
+const showAllFilterBtn = document.querySelector('#showAllFilterBtn');
 // Array for filtered products
 let filteredProducts = Array.from(products);
+// Satus text
+let statusContext = 'Showing All products';
 //------------------------------------------------------
 // Filter Event handler
 //------------------------------------------------------
-veganFilterbtn.addEventListener('click', handleVeganFilterClick);
-glutenFreeFilterbtn.addEventListener('click', handleGlutenFreeFilterClick);
-fullMontyFilterbtn.addEventListener('click', handlefullMontyFilterClick);
-showAllFilterbtn.addEventListener('click', handleshowAllFilterClick);
+veganFilterBtn.addEventListener('click', handleVeganFilterClick);
+glutenFreeFilterBtn.addEventListener('click', handleGlutenFreeFilterClick);
+fullMontyFilterBtn.addEventListener('click', handlefullMontyFilterClick);
+showAllFilterBtn.addEventListener('click', handleshowAllFilterClick);
 //------------------------------------------------------
 // Sort BTN ( the one iconbtn för sort-list)
 //------------------------------------------------------
@@ -135,6 +137,10 @@ sortBtn.addEventListener('click', () => {
 //------------------------------------------------------
 const sortLabel = document.querySelector('#sortLabel');
 sortLabel.textContent = ''; // empty by defaul
+//------------------------------------------------------
+// Result staus (quantity of products in sort/filter & cart)
+//------------------------------------------------------
+const resultStatus = document.querySelector('#resultStatus');
 
 //------------------------------------------------------
 // Sort BY Buttons
@@ -172,6 +178,7 @@ sortResetBtn.addEventListener('click', () => {
   printProducts();
   setSortLabel('');
   closeSortMenu();
+  statusContext = 'Showing All products';
 });
 
 //------------------------------------------------------
@@ -179,18 +186,22 @@ sortResetBtn.addEventListener('click', () => {
 //------------------------------------------------------
 function handleshowAllFilterClick() {
   filteredProducts = Array.from(products);
+  statusContext = 'Filter: Showing All Products';
   printProducts();
 }
 function handleVeganFilterClick() {
   filteredProducts = products.filter(product => product.category === 'Vegan');
+  statusContext = 'Filter: Vegan';
   printProducts();
 }
 function handleGlutenFreeFilterClick() {
   filteredProducts = products.filter(product => product.category === 'Gluten Free');
+  statusContext = 'Filter: Gluten Free';
   printProducts();
 }
 function handlefullMontyFilterClick() {
   filteredProducts = products.filter(product => product.category === 'Full Monty');
+  statusContext = 'Filter: Full Monty';
   printProducts();
 }
 //------------------------------------------------------
@@ -212,16 +223,19 @@ function handleSortByName() {
 
     return 0;
   });
+  statusContext = 'Sort';
   printProducts();
 }
 //Price High 2 Low
 function handleSortByPrice() {
   filteredProducts.sort((product1, product2) => product2.price - product1.price);
+  statusContext = 'Sort';
   printProducts();
 }
 //Ratings High 2 low
 function handleSortByRating() {
   filteredProducts.sort((product1, product2) => product2.rating - product1.rating);
+  statusContext = 'Sort';
   printProducts();
 }
 //Category - Alfabeticly
@@ -238,9 +252,27 @@ function handleSortByCategory() {
     if (aName > bName) return 1;
     return 0;
   });
+  statusContext = 'Sort';
   printProducts();
 }
+//------------------------------------------------------
+// Functions for annoucing quantity of choosen product
+//------------------------------------------------------
+function announceProductCount(context = '') {
+  const sort = sortLabel.textContent.trim();
 
+  updateStatus(
+    `${filteredProducts.length} products shown` +
+      `${context ? ` (${context})` : ''}` +
+      `${sort ? ` (Sort: ${sort})` : ''}.`
+  );
+}
+//------------------------------------------------------
+// Functions for RESULT staus
+//------------------------------------------------------
+function updateStatus(message) {
+  resultStatus.textContent = message;
+}
 //------------------------------------------------------
 // Functions for SORT meny CLOSE
 //------------------------------------------------------
@@ -300,8 +332,8 @@ function printProducts() {
                   <input
                   class="qty__input"
                   type="number"
-                  id="qty-${qtyId}"
-                  name="qty-${qtyId}"
+                  id="${qtyId}"
+                  name="${qtyId}"
                   min="0"
                   max="99"
                   step="1"
@@ -318,10 +350,11 @@ function printProducts() {
         </div>
       </li>
     `;
-
     // add the card to the list
     productsListing.innerHTML += html;
   }
+  // SR-only for quantity of showed products
+  announceProductCount(statusContext);
 }
 // Printing all products to DOM
 printProducts();
