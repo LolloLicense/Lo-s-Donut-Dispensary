@@ -258,6 +258,7 @@ button {
       place-items: center;
       color: $color-blue;
       font-family: $font-family-base;
+      width: 1rem;
     }
     /* Chrome / Safari / Edge */
     .qty__input::-webkit-outer-spin-button,
@@ -273,6 +274,7 @@ button {
       border: none;
       background-color: transparent;
       line-height: 0;
+      padding: 0.5rem;
     }
   }
 }
