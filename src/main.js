@@ -223,19 +223,19 @@ function handleSortByName() {
 
     return 0;
   });
-  statusContext = 'Sort';
+  statusContext = '';
   printProducts();
 }
 //Price High 2 Low
 function handleSortByPrice() {
   filteredProducts.sort((product1, product2) => product2.price - product1.price);
-  statusContext = 'Sort';
+  statusContext = '';
   printProducts();
 }
 //Ratings High 2 low
 function handleSortByRating() {
   filteredProducts.sort((product1, product2) => product2.rating - product1.rating);
-  statusContext = 'Sort';
+  statusContext = '';
   printProducts();
 }
 //Category - Alfabeticly
@@ -252,7 +252,7 @@ function handleSortByCategory() {
     if (aName > bName) return 1;
     return 0;
   });
-  statusContext = 'Sort';
+  statusContext = '';
   printProducts();
 }
 //------------------------------------------------------
@@ -327,7 +327,7 @@ function printProducts() {
                 <path d="M13 2H1C0.734784 2 0.48043 1.89464 0.292893 1.70711C0.105357 1.51957 0 1.26522 0 1C0 0.734784 0.105357 0.48043 0.292893 0.292893C0.48043 0.105357 0.734784 0 1 0H13C13.2652 0 13.5196 0.105357 13.7071 0.292893C13.8946 0.48043 14 0.734784 14 1C14 1.26522 13.8946 1.51957 13.7071 1.70711C13.5196 1.89464 13.2652 2 13 2Z" fill="#508DED"/>
               </svg>
               </button>
-              <label class="qty__label" for="qty-${qtyId}">
+              <label class="qty__label" for="${qtyId}">
                 <span class="sr-only">Quantity for ${currentProduct.name}</span>
                   <input
                   class="qty__input"
