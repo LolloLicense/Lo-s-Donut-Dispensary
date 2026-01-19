@@ -123,7 +123,7 @@ const fullMontyFilterBtn = document.querySelector('#fullMontyFilterBtn');
 const showAllFilterBtn = document.querySelector('#showAllFilterBtn');
 // Array for filtered products
 let filteredProducts = Array.from(products);
-// Satus text
+// Status text
 let statusContext = 'Showing All products';
 //------------------------------------------------------
 // Filter Event handler
@@ -148,7 +148,7 @@ sortBtn.addEventListener('click', () => {
 // SORT titel-label
 //------------------------------------------------------
 const sortLabel = document.querySelector('#sortLabel');
-sortLabel.textContent = ''; // empty by defaul
+sortLabel.textContent = ''; // empty by default
 //------------------------------------------------------
 // Result staus (quantity of products in sort/filter & cart)
 //------------------------------------------------------
@@ -295,9 +295,9 @@ function closeSortMenu() {
 //------------------------------------------------------
 //Rating Stars function
 //------------------------------------------------------
-function createStarsHTML(raiting) {
+function createStarsHTML(rating) {
   return Array.from({ length: 5 }, (_, starIndex) => {
-    const isFilled = starIndex < raiting;
+    const isFilled = starIndex < rating;
     return `<span class="star ${isFilled ? 'star--filled' : 'star--empty'}">${starSVG}</span>`;
   }).join('');
 }
@@ -305,7 +305,7 @@ function createStarsHTML(raiting) {
 // Clears the product container and prints the currently filtered products.
 //------------------------------------------------------
 function printProducts() {
-  // Clear product list befor re-rendering
+  // Clear product list before re-rendering
   productsListing.innerHTML = '';
 
   for (let i = 0; i < filteredProducts.length; i++) {
