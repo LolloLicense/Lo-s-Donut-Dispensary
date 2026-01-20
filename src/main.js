@@ -44,6 +44,14 @@ sortLabel.textContent = ''; // empty by default
 //------------------------------------------------------
 const resultStatus = document.querySelector('#resultStatus');
 
+//------------------------------------------------------
+// Dialog & Cart
+//------------------------------------------------------
+
+const cartDialog = document.querySelector('#cartDialog');
+const cartBtn = document.querySelector('.cart-btn');
+const closeCartBtn = cartDialog.querySelector('.close-cart-btn');
+
 //-------------------------------------------------------------------
 // STATE
 //--------------------------------------------------------------------
@@ -102,6 +110,22 @@ sortResetBtn.addEventListener('click', () => {
   setSortLabel('');
   closeSortMenu();
   statusContext = 'Showing All products';
+});
+
+//------------------------------------------------------
+// Event for Dialog & Cart
+//------------------------------------------------------
+//open modal
+cartBtn.addEventListener('click', () => {
+  cartDialog.showModal();
+  cartBtn.setAttribute('aria-expanded', 'true');
+});
+//close modal
+closeCartBtn.addEventListener('click', () => {
+  cartDialog.close();
+});
+cartDialog.addEventListener('close', () => {
+  cartBtn.setAttribute('aria-expanded', 'false');
 });
 
 //----------------------------------------------------------------------------

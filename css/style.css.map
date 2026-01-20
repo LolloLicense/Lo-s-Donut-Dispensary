@@ -1,9 +1,0 @@
-{
-    "version": 3,
-    "mappings": "AAAA,IAAI,CAAJ,SAAI,CACJ,IAAI,CAAJ,aAAI,CACJ,IAAI,CAAJ,QAAI",
-    "sources": [
-        "../src/styles/style.scss"
-    ],
-    "names": [],
-    "file": "style.css"
-}

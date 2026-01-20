@@ -35,32 +35,93 @@ button {
 // Header section
 //------------------------------------------------------
 .site-header {
-  margin: 1rem 1rem;
+  margin: 1rem 3rem;
+  height: 3rem;
   .site-header-inner {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
     button {
       background-color: transparent;
       border: none;
+      padding: 0;
     }
+  }
+  .search-bar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    .search input {
+      border-radius: 20px;
+      border: 2px solid $color-pink;
+      font-family: $font-family-small;
+      padding: 0.5rem 1rem;
+    }
+  }
+  .skip-link {
+    position: absolute;
+    left: 0.75rem;
+    top: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: #fff;
+    color: #000;
+    border-radius: 0.5rem;
+    z-index: 9999;
 
-    .search-bar {
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      .search input {
-        border-radius: 30px;
-        border: 2px solid $color-pink;
-        font-family: $font-family-small;
-        padding: 0.5rem 1rem 0.5rem 1rem;
-      }
-    }
-    .site-header-list {
-      display: flex;
-      flex-direction: row;
-      gap: 1.5rem;
-    }
+    transform: translateY(-200%);
+    transition: transform 0.15s ease;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+}
+
+//------------------------------------------------------
+// Aside menu bar
+//------------------------------------------------------
+.quick-actions {
+  position: fixed;
+  left: 0;
+  top: 2%;
+  z-index: 9999;
+
+  .quick-actions-nav {
+    background-color: rgba($color-light, 0.85);
+    border-radius: 0 20px 20px 0;
+  }
+
+  .aside-ul {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1rem 0.5rem 1rem 1rem;
+  }
+
+  .aside-ul button {
+    background-color: transparent;
+    color: $color-pink;
+    padding: 0;
+  }
+  /* Badge på cart */
+  .cart-btn {
+    position: relative;
+  }
+
+  .cart-badge {
+    position: absolute;
+    top: -18px;
+    left: -11px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 0.3rem;
+    border-radius: 999px;
+    background: $color-pink;
+    color: $color-light;
+    text-align: center;
+    font-family: $font-family-small;
   }
 }
 //------------------------------------------------------
@@ -146,7 +207,7 @@ button {
 //------------------------------------------------------
 .sort {
   position: relative;
-  margin: -4rem 1rem 3rem 1rem;
+  margin: -2rem 1rem 3rem 1rem;
   display: inline-flex;
   justify-content: start;
   align-items: center;
@@ -158,8 +219,11 @@ button {
 
   .sort-menu {
     position: absolute;
-    left: 110%;
+    left: 10%;
+    top: 90%;
     padding: 1rem;
+    background-color: rgba($color-light, 0.85);
+    border-radius: 0 20px 20px 0;
     z-index: 999;
     button {
       background-color: transparent;
@@ -314,6 +378,80 @@ button {
       display: inline-flex;
       gap: 1.5rem;
       margin-block: 1rem;
+    }
+  }
+}
+
+//------------------------------------------------------
+// Cart Dialog
+//------------------------------------------------------
+.cart-dialog {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+
+  .cart-header {
+    display: flex;
+    justify-content: end;
+  }
+  .cart-dialog-inner {
+    width: 100%;
+    height: 100%;
+    background-color: $color-light;
+    color: $color-dark;
+  }
+  .cart-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 0.5rem;
+    h2 {
+      color: $color-green;
+    }
+    p {
+      margin-top: 1rem;
+    }
+  }
+  .cart-dialog-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .cart-empty-text {
+      margin-block: 2rem;
+    }
+
+    .cart-summary {
+      margin-block: 2rem;
+      display: grid;
+      gap: 0.5rem;
+      width: 100%;
+      max-width: 700px;
+
+      p {
+        display: grid;
+        align-items: center;
+        grid-template-columns: 1fr auto;
+        background-color: rgba($color-pink, 0.2);
+        padding: 0.2rem 0.5rem;
+      }
+      strong {
+        justify-self: end;
+      }
+    }
+  }
+
+  .cart-dialog-footer {
+    display: flex;
+    gap: 1rem;
+    .clear-cart {
+      background-color: transparent;
+      color: $color-blue;
+      border: 2px solid $color-blue;
+    }
+    .check-out-btn {
+      background-color: $color-pink;
     }
   }
 }
