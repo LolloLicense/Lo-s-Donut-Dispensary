@@ -88,7 +88,7 @@ button {
   z-index: 9999;
 
   .quick-actions-nav {
-    background-color: rgba($color-light, 0.85);
+    background-color: rgba($color-light, 0.9);
     border-radius: 0 20px 20px 0;
   }
 
@@ -102,7 +102,7 @@ button {
 
   .aside-ul button {
     background-color: transparent;
-    color: $color-pink;
+    color: $color-blue;
     padding: 0;
   }
   /* Badge på cart */
