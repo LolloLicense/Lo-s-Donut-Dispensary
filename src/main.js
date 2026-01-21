@@ -52,6 +52,14 @@ const cartDialog = document.querySelector('#cartDialog');
 const cartBtn = document.querySelector('.cart-btn');
 const closeCartBtn = cartDialog.querySelector('.close-cart-btn');
 
+const cartItemEl = document.querySelector('#cartItems');
+const cartEmptyTextEl = document.querySelector('#cartEmptyText');
+const cartSubtotalEl = document.querySelector('#cartSubtotal');
+const cartShippingEl = document.querySelector('#cartShipping');
+const cartTotalEl = document.querySelector('#cartTotal');
+
+const cartBadgeEl = document.querySelectorAll('.cart-badge');
+const cartStatusEl = document.querySelector('#cartStatus');
 //-------------------------------------------------------------------
 // STATE
 //--------------------------------------------------------------------
@@ -126,6 +134,24 @@ closeCartBtn.addEventListener('click', () => {
 });
 cartDialog.addEventListener('close', () => {
   cartBtn.setAttribute('aria-expanded', 'false');
+});
+
+// Event for - adding to cartbadge & listitem to cart
+cartItemEl.addEventListener('click', e => {
+  const incBtn = e.target.closest('.cart-inc');
+  const decBtn = e.target.closest('.cart-dec');
+  if (!incBtn && !decBtn) return;
+
+  const id = Number((incBtn || decBtn).dataset.id);
+  const index = cart.findIndex(item => Number(item.id) === id);
+  if (index === -1) return;
+
+  if (incBtn) cart[index].amount += 1;
+  if (decBtn) cart[index].amount -= 1;
+
+  if (cart[index].amount <= 0) cart.splice(index, 1);
+
+  renderCart();
 });
 
 //----------------------------------------------------------------------------
@@ -240,6 +266,7 @@ function decreaseProductCount(e) {
 //------------------------------------------------------
 function addProductToCart(e) {
   const id = Number(e.currentTarget.dataset.id);
+
   const input = document.querySelector(`#qty-${id}`);
   if (!input) return;
 
@@ -247,11 +274,19 @@ function addProductToCart(e) {
   // if input has 0 - do nothing
   if (amountToAdd <= 0) return;
 
+  const product = products.find(p => Number(p.id) === id);
+  if (!product) return;
+
   //If product exist - add amout
-  const index = cart.findIndex(item => item.id === id);
+  const index = cart.findIndex(item => Number(item.id) === id);
 
   if (index === -1) {
-    cart.push({ id, amount: amountToAdd });
+    cart.push({
+      id,
+      name: product.name,
+      price: product.price,
+      amount: amountToAdd,
+    });
   } else {
     cart[index].amount += amountToAdd;
   }
@@ -259,11 +294,104 @@ function addProductToCart(e) {
   //rester input after adding
   input.value = 0;
 
-  console.log('Cart:', cart);
+  renderCart();
 }
+
 //------------------------------------------------------
-// Clears the product container and prints the currently filtered products.
+// Functions for CART update
 //------------------------------------------------------
+function getCartCount() {
+  return cart.reduce((sum, item) => sum + item.amount, 0);
+}
+
+function calcSubTotal() {
+  return cart.reduce((sum, item) => sum + item.amount * item.price, 0);
+}
+//can adjust w/ discount & shipping (20)
+function calcShipping(subtotal, count) {
+  if (count === 0) return 0;
+  return 20; //
+}
+
+function updateCartBadge() {
+  const count = getCartCount();
+
+  // badge / badges (if i add more that one cart-icon)
+  cartBadgeEl.forEach(badge => {
+    badge.textContent = String(count);
+    badge.hidden = count === 0;
+    badge.setAttribute('aria-hidden', true);
+  });
+
+  // SR-only rule
+  if (cartStatusEl) {
+    cartStatusEl.textContent = count === 0 ? 'Cart is empty' : `Cart has ${count} items`;
+  }
+}
+
+// Function for cartdialog updates & list
+function renderCart() {
+  if (cart.length === 0) {
+    cartEmptyTextEl.hidden = false;
+    cartItemEl.innerHTML = '';
+  } else {
+    cartEmptyTextEl.hidden = true;
+
+    //HTML in cart list
+    cartItemEl.innerHTML = cart
+      .map(item => {
+        const lineTotal = item.amount * item.price;
+        return `
+      <li class="cart-item" data-id="${item.id}"> 
+        <p class="cart-item-name">${item.name}</p>   
+        <div class="cart-item-controls qty" aria-label="Quantity for ${item.name}">
+          <button type="button" class="cart-dec qty__btn" data-id="${item.id}" aria-label="Decrease ${item.name}">
+            <svg aria-hidden="true" focusable="false" width="14" height="2" viewBox="0 0 14 2" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 2H1C0.734784 2 0.48043 1.89464 0.292893 1.70711C0.105357 1.51957 0 1.26522 0 1C0 0.734784 0.105357 0.48043 0.292893 0.292893C0.48043 0.105357 0.734784 0 1 0H13C13.2652 0 13.5196 0.105357 13.7071 0.292893C13.8946 0.48043 14 0.734784 14 1C14 1.26522 13.8946 1.51957 13.7071 1.70711C13.5196 1.89464 13.2652 2 13 2Z" fill="#508DED"/>
+            </svg>
+          </button>
+          <label class="qty__label" for="cart-qty-${item.id}">
+            <span class="sr-only">Quantity for ${item.name}</span>
+            <input
+              class="qty__input"
+              id="cart-qty-${item.id}"
+              name="cart-qty-${item.id}"
+              type="number"
+              value="${item.amount}"
+              min="0"
+              readonly
+              inputmode="numeric"
+            />
+          </label>
+          <button type="button" class="qty__btn cart-inc" data-id="${item.id}" aria-label="Increase ${item.name}">
+            <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M7 0C7.26522 0 7.51957 0.105357 7.70711 0.292893C7.89464 0.48043 8 0.734784 8 1V6H13C13.2652 6 13.5196 6.10536 13.7071 6.29289C13.8946 6.48043 14 6.73478 14 7C14 7.26522 13.8946 7.51957 13.7071 7.70711C13.5196 7.89464 13.2652 8 13 8H8V13C8 13.2652 7.89464 13.5196 7.70711 13.7071C7.51957 13.8946 7.26522 14 7 14C6.73478 14 6.48043 13.8946 6.29289 13.7071C6.10536 13.5196 6 13.2652 6 13V8H1C0.734784 8 0.48043 7.89464 0.292893 7.70711C0.105357 7.51957 0 7.26522 0 7C0 6.73478 0.105357 6.48043 0.292893 6.29289C0.48043 6.10536 0.734784 6 1 6H6V1C6 0.734784 6.10536 0.48043 6.29289 0.292893C6.48043 0.105357 6.73478 0 7 0Z" fill="#508DED"/>
+            </svg>
+          </button>
+        </div>
+        <p class="cart-item-line">$${lineTotal.toFixed(2)}</p>
+      </li>`;
+      })
+      .join('');
+  }
+
+  // SUMS / TOTALS
+  const subtotal = calcSubTotal();
+  const count = getCartCount();
+  const shipping = calcShipping(subtotal, count);
+  const total = subtotal + shipping;
+
+  cartSubtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+  cartShippingEl.textContent = `$${shipping.toFixed(2)}`;
+  cartTotalEl.textContent = `$${total.toFixed(2)}`;
+
+  updateCartBadge();
+}
+
+//------------------------------------------------------
+// product container and prints the currently filtered products.
+//------------------------------------------------------
+
 function printProducts() {
   // Clear product list before re-rendering
   productsListing.innerHTML = '';
@@ -315,7 +443,7 @@ function printProducts() {
               </label>
               <button type="button" class="qty__btn increase" aria-label="Increase ${currentProduct.name} quantity" data-id="${currentProduct.id}">
                 <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M7 0C7.26522 0 7.51957 0.105357 7.70711 0.292893C7.89464 0.48043 8 0.734784 8 1V6H13C13.2652 6 13.5196 6.10536 13.7071 6.29289C13.8946 6.48043 14 6.73478 14 7C14 7.26522 13.8946 7.51957 13.7071 7.70711C13.5196 7.89464 13.2652 8 13 8H8V13C8 13.2652 7.89464 13.5196 7.70711 13.7071C7.51957 13.8946 7.26522 14 7 14C6.73478 14 6.48043 13.8946 6.29289 13.7071C6.10536 13.5196 6 13.2652 6 13V8H1C0.734784 8 0.48043 7.89464 0.292893 7.70711C0.105357 7.51957 0 7.26522 0 7C0 6.73478 0.105357 6.48043 0.292893 6.29289C0.48043 6.10536 0.734784 6 1 6H6V1C6 0.734784 6.10536 0.48043 6.29289 0.292893C6.48043 0.105357 6.73478 0 7 0Z" fill="#508DED"/>
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M7 0C7.26522 0 7.51957 0.105357 7.70711 0.292893C7.89464 0.48043 8 0.734784 8 1V6H13C13.2652 6 13.5196 6.10536 13.7071 6.29289C13.8946 6.48043 14 6.73478 14 7C14 7.26522 13.8946 7.51957 13.7071 7.70711C13.5196 7.89464 13.2652 8 13 8H8V13C8 13.2652 7.89464 13.5196 7.70711 13.7071C7.51957 13.8946 7.26522 14 7 14C6.73478 14 6.48043 13.8946 6.29289 13.7071C6.10536 13.5196 6 13.2652 6 13V8H1C0.734784 8 0.48043 7.89464 0.292893 7.70711C0.105357 7.51957 0 7.26522 0 7C0 6.73478 0.105357 6.48043 0.292893 6.29289C0.48043 6.10536 0.734784 6 1 6H6V1C6 0.734784 6.10536 0.48043 6.29289 0.292893C6.48043 0.105357 6.73478 0 7 0Z" fill="#508DED"/>
                 </svg>
               </button>
               </div>
