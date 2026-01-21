@@ -207,7 +207,7 @@ button {
 //------------------------------------------------------
 .sort {
   position: relative;
-  margin: -2rem 1rem 3rem 1rem;
+  margin: -4rem 1rem 3rem 3rem;
   display: inline-flex;
   justify-content: start;
   align-items: center;
@@ -219,11 +219,11 @@ button {
 
   .sort-menu {
     position: absolute;
-    left: 10%;
+    left: 0;
     top: 90%;
     padding: 1rem;
     background-color: rgba($color-light, 0.85);
-    border-radius: 0 20px 20px 0;
+    border-radius: 20px;
     z-index: 999;
     button {
       background-color: transparent;
@@ -453,6 +453,72 @@ button {
     .check-out-btn {
       background-color: $color-pink;
     }
+  }
+}
+//------------------------------------------------------
+// FOOTER
+//------------------------------------------------------
+.site-footer {
+  margin-top: 4rem;
+  background-image: url(/assets/images/footer-bg.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  .site-footer-inner {
+    display: grid;
+    padding: 3rem;
+    background-color: rgba($color-light, 0.6);
+  }
+  .site-footer-address {
+    line-height: 1.3;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    font-family: $font-family-small;
+    font-weight: 500;
+    span {
+      font-family: $font-family-base;
+      font-size: 1.5rem;
+      color: $color-blue;
+    }
+
+    a {
+      color: $color-dark;
+    }
+  }
+  .site-footer-contact-lists {
+    align-items: center;
+    justify-content: space-between;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    ul {
+      margin-top: 1rem;
+      li {
+        margin-top: 0.5rem;
+      }
+    }
+  }
+  h6 {
+    font-size: 2rem;
+    color: $color-blue;
+    font-family: $font-family-base;
+    font-size: 1.5rem;
+  }
+  li a {
+    text-decoration: none;
+    color: $color-dark;
+    font-family: $font-family-small;
+    font-weight: 500;
+  }
+  .footer-fine-print-list {
+    margin-top: 2.5rem;
+    font-weight: 400;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-self: end;
+    font-size: 0.8rem;
+    gap: 1.5rem;
+    text-decoration: underline;
   }
 }
 
