@@ -326,4 +326,6 @@ function printProducts() {
 }
 
 // Printing all products to DOM
-printProducts();
+requestAnimationFrame(() => {
+  printProducts();
+});
