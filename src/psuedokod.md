@@ -28,8 +28,8 @@
 
 # Varukorg
 
-*skapa en dialog som täcker hela skärmen där varukorgen ska ligga
-  - innehåll i cart med rubrik,logga,ruta med: subtotal, shipping, discount, total. samt en rabattkods input
+* skapa en dialog som täcker hela skärmen där varukorgen ska ligga
+  * innehåll i cart med rubrik,logga,ruta med: subtotal, shipping, discount, total. samt en rabattkods input
   - clear my cart knapp
   - checkout knapp
     - kopplad till ett kundformulär (dialog)
@@ -48,7 +48,7 @@
 
 ## Övrigt
 - meny knappen + nav? 
-- scroll to to knapp (funktion)
-- search
-- profile??? kanske addera en alert eller nått -- No membership avaleble
+* scroll to to knapp (funktion)
+- search funktionen? 
+-bildspel? 
 
