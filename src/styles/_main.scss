@@ -30,7 +30,39 @@ button {
   background-color: $color-blue;
   color: $color-light;
 }
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: #fff;
+  color: $color-dark;
+  border: none;
+  z-index: 9999;
+  transform: translateY(-200%);
+  transition: transform 0.15s ease;
+}
 
+.tab-only {
+  position: fixed;
+  left: 0.75rem;
+  bottom: 7rem;
+  z-index: 9999;
+  display: inline-block;
+  color: $color-dark;
+  opacity: 0;
+  transform: translateY(150%);
+  pointer-events: none;
+}
+
+.tab-only:focus,
+.tab-only:focus-visible {
+  padding: 0.75rem 1rem;
+  opacity: 1;
+  background-color: $color-light;
+  transform: translateY(0);
+  pointer-events: auto;
+}
 //------------------------------------------------------
 // Header section
 //------------------------------------------------------
@@ -59,25 +91,11 @@ button {
       padding: 0.5rem 1rem;
     }
   }
-  .skip-link {
-    position: absolute;
-    left: 0.75rem;
-    top: 0.75rem;
-    padding: 0.75rem 1rem;
-    background: #fff;
-    color: #000;
-    border-radius: 0.5rem;
-    z-index: 9999;
-
-    transform: translateY(-200%);
-    transition: transform 0.15s ease;
-  }
 
   .skip-link:focus {
     transform: translateY(0);
   }
 }
-
 //------------------------------------------------------
 // Aside menu bar
 //------------------------------------------------------
