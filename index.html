@@ -3,13 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <!-- Fonts -->
+    <link rel="preconnect" href="https://use.typekit.net" crossorigin />
+    <link rel="preconnect" href="https://p.typekit.net" crossorigin />
     <link rel="stylesheet" href="https://use.typekit.net/bro4ovb.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Poppins:ital,wght@0,300;0,400;0,500;0,600&display=swap"
       rel="stylesheet"
     />
     <!-- Icon -->
@@ -18,6 +19,10 @@
       href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍩</text></svg>"
     />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Lo's Donut Dispensary - home-delivered sugar rushes, seasonal specials, and sweet little surprises. Order donuts for pickup or delivery."
+    />
     <title>Lo's Donut Dispensary</title>
   </head>
   <body>
@@ -141,7 +146,15 @@
       <div class="main-wrapper">
         <section class="hero-section">
           <div class="hero-section-inner">
-            <figure class="hero-logo" aria-hidden="true" focusable="false">
+            <figure
+              class="hero-logo"
+              aria-hidden="true"
+              focusable="false"
+              loading="eager"
+              width="339"
+              height="314"
+              fetchpriority="high"
+            >
               <img src="/assets/icons/logo-icon.svg" alt="" />
             </figure>
             <div class="hero-content">
@@ -197,7 +210,7 @@
                 />
               </svg>
             </button>
-            <h4 class="sort-label">Sort by: <span id="sortLabel">Default</span></h4>
+            <h3 class="sort-label">Sort by: <span id="sortLabel">Default</span></h3>
             <div class="sort-menu" hidden>
               <ul class="sort-list">
                 <li><button type="button" id="sortByNameBtn">A-Z</button></li>
@@ -223,7 +236,7 @@
         <section class="promo">
           <div class="promo-inner">
             <div class="promo-info">
-              <h5>Book us for a party to get that extra sprinkle</h5>
+              <h4>Book us for a party to get that extra sprinkle</h4>
               <div class="promo-cta">
                 <button aria-label="read more button" class="read-more">Find out more</button>
                 <button aria-label="birthday menu" class="birthday-menu">Birthday specials</button>
@@ -243,10 +256,10 @@
       </div>
     </main>
     <!-- Cart view / dialog -->
-    <dialog id="cartDialog" class="cart-dialog" aria-labelledby="cartTitle">
+    <dialog role="dialog" id="cartDialog" class="cart-dialog" aria-labelledby="cartTitle">
       <div class="cart-dialog-inner">
         <header class="cart-header">
-          <button class="close-cart-btn" aria-label="Close cart" type="button">
+          <button class="close-cart-btn" aria-label="Close cart" type="button" autofocus>
             <svg
               aria-hidden="true"
               focusable="false"
@@ -302,7 +315,7 @@
             <a href="#" class="email-link">info@donutsdiespensary.com</a>
           </div>
           <div class="footer-quicklinks">
-            <h6 class="footer-headings">Qicklinks</h6>
+            <h5 class="footer-headings">Qicklinks</h5>
             <ul class="footer-contact-list">
               <li><a href="#">Merch</a></li>
               <li><a href="#">Catering & Events</a></li>
@@ -311,7 +324,7 @@
             </ul>
           </div>
           <div class="footer-help-links">
-            <h6 class="footer-headings">Dispensary Desk</h6>
+            <h5 class="footer-headings">Dispensary Desk</h5>
             <ul class="footer-contact-list">
               <li><a href="#">Opening Hours</a></li>
               <li><a href="#">Delivery & Pickup</a></li>

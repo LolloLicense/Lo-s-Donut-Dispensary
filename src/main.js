@@ -255,9 +255,10 @@ function printProducts() {
         </figure>
   
         <div class="product-row product-row--top">
-            <div class="product-rating" aria-label="Rating ${currentProduct.rating} out of 5">
+            <div class="product-rating">
               ${starsHTML}
             </div>
+            <span class="sr-only" aria-hidden="true" aria-label="Rating ${currentProduct.rating} out of 5" ></span>
             <p class="product-categories">${currentProduct.category}</p>
         </div>
   
