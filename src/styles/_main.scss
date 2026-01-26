@@ -140,6 +140,7 @@ button {
     color: $color-light;
     text-align: center;
     font-family: $font-family-small;
+    line-height: 1.3;
   }
 }
 //------------------------------------------------------
@@ -153,7 +154,7 @@ button {
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    margin-inline: 1rem;
+    margin-inline: 2.2rem;
     .hero-logo {
       display: inline-flex;
       margin: 0;
@@ -192,8 +193,8 @@ button {
     display: grid;
     justify-content: center;
     align-items: center;
+    padding: 2rem 2rem;
     text-align: center;
-    padding: 2rem 3rem 1rem 3rem;
 
     h2 {
       color: $color-light;
@@ -201,7 +202,7 @@ button {
     p {
       margin-top: 1rem;
       color: $color-light;
-      max-width: 800px;
+      max-width: 900px;
     }
     .filter-btns {
       display: flex;
@@ -320,8 +321,11 @@ button {
     justify-content: end;
     gap: 1rem;
 
-    .buy-btd {
-      padding: 0.45rem 1rem;
+    .buy-btn {
+      padding: 0.4rem 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
     }
   }
   .product-meta {
@@ -384,7 +388,7 @@ button {
 // Promo section
 //------------------------------------------------------
 .promo {
-  margin: 2rem 1rem;
+  margin: 2rem;
   .promo-inner {
     h4 {
       color: $color-pink;
@@ -518,7 +522,8 @@ button {
       display: grid;
       gap: 2rem;
 
-      .field {
+      .field,
+      .input-wrap {
         display: grid;
         gap: 1rem;
         padding-block: 0.5rem;
@@ -552,15 +557,44 @@ button {
           align-items: center;
           margin-bottom: 1rem;
         }
-      }
-      .checkout-consent {
-        .checkbox-field {
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-          margin-bottom: 1rem;
+        .exp-field input {
+          background-color: transparent;
         }
       }
+      .checkbox-field {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+      }
+      .billing-address {
+        font-family: $font-family-small;
+      }
+      .phone-field {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .field.has-error input {
+        border: 2px solid $color-pink;
+      }
+      .field-error {
+        margin-top: 0;
+        font-size: 1rem;
+        color: $color-pink;
+      }
+
+      .field.has-error input,
+      .field.has-error select,
+      .field.has-error textarea {
+        border: 2px solid $color-pink;
+        outline: none;
+      }
+
+      .field.has-error label {
+        color: $color-pink;
+      }
+
       // Buttons
       .checkout-actions {
         margin: 2rem 0 3rem 0;
@@ -689,5 +723,8 @@ button {
     .filter-area {
       margin-top: 0rem;
     }
+  }
+  .products-wrapper {
+    margin-inline: 1rem;
   }
 }

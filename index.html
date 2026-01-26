@@ -146,16 +146,15 @@
       <div class="main-wrapper">
         <section class="hero-section">
           <div class="hero-section-inner">
-            <figure
-              class="hero-logo"
-              aria-hidden="true"
-              focusable="false"
-              loading="eager"
-              width="339"
-              height="314"
-              fetchpriority="high"
-            >
-              <img src="/assets/icons/logo-icon.svg" alt="" />
+            <figure class="hero-logo" aria-hidden="true" focusable="false">
+              <img
+                src="/assets/icons/logo-icon.svg"
+                alt="logo image"
+                loading="eager"
+                width="339"
+                height="314"
+                fetchpriority="high"
+              />
             </figure>
             <div class="hero-content">
               <h1>Welcome to LO's Donut Dispensary</h1>
@@ -390,7 +389,17 @@
                   <!-- phone number -->
                   <div class="field">
                     <label for="phone">Mobile</label>
-                    <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="+46737773777" />
+                    <div class="phone-field">
+                      <span class="phone-prefix" aria-hidden="true">+46</span>
+                      <input
+                        id="phone"
+                        name="phone"
+                        type="tel"
+                        autocomplete="tel"
+                        required
+                        placeholder="73 777 37 77"
+                      />
+                    </div>
                     <p class="field-error" id="err-phone" hidden>Enter valid phone number</p>
                   </div>
                   <!-- email -->
@@ -482,9 +491,17 @@
                 <!-- Invoice fields -->
                 <div id="invoiceFields" class="payment-fields" data-payment="invoice" hidden>
                   <div class="field">
-                    <label for="invoiceId">Invoice ID (required)</label>
-                    <input id="invoiceId" name="invoiceId" type="text" inputmode="numeric" autocomplete="off" />
-                    <p class="field-error" id="err-invoiceId" hidden>Enter a valid invoice ID</p>
+                    <label for="invoiceId">Social security number (required)</label>
+                    <input
+                      id="invoiceId"
+                      name="invoiceId"
+                      type="text"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      aria-describedby="err-invoiceId"
+                      placeholder="YYYY-MM-DD-XXXX"
+                    />
+                    <p class="field-error" id="err-invoiceId" hidden>Enter a valid Social security number</p>
                   </div>
 
                   <div class="field">
@@ -494,7 +511,9 @@
 
                   <div class="field checkbox-field">
                     <input id="billingSameAsDelivery" name="billingSameAsDelivery" type="checkbox" checked />
-                    <label for="billingSameAsDelivery">Billing address is the same as delivery</label>
+                    <label class="billing-address" for="billingSameAsDelivery"
+                      >Billing address is the same as delivery</label
+                    >
                   </div>
 
                   <div id="billingAddressFields" class="payment-fields" hidden>

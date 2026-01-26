@@ -44,13 +44,13 @@
 
 # Beställningsformulär
 
-- Dialog med form
+* Dialog med form
 - se till att använda Regex för att säkerställa att email, personuppgifter osv är ifyllda korrekt - om inte lägg in ett ex i labeln
 - Beställ knapp där det ska komma upp en typ av popup - tack och dina varor kommer om ( om tid finns lägg in en minutnedräkning)
-- rabattkodsfält
-- nyhetsbrev radio-button - iklickat by default 
-- 
-
+* rabattkodsfält
+* nyhetsbrev radio-button - iklickat by default 
+* kortuppgifter / faktura uppgifter (ska togglas genom en radioknapp)
+- Alla Gottfrid-reglerna (måndagsrabatt, helgpåslag, 10+ samma sort, fraktregler, faktura-spärr > 800 kr, 15-min timer)
 
 ## Övrigt
 - meny knappen + nav? 

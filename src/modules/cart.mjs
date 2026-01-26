@@ -18,10 +18,29 @@ export function initCart(products) {
   // Form stuff
   const checkoutBtn = document.querySelector('#checkoutBtn');
   const checkoutSection = document.querySelector('#checkoutSection');
-  const clearCartBtn = document.querySelector('#clearCartBtn');
+  // const clearCartBtn = document.querySelector('#clearCartBtn');
   const checkoutForm = document.querySelector('#checkoutForm');
+  const cardNumberEl = document.querySelector('#cardNumber');
+  const sameAsDelivery = document.querySelector('#billingSameAsDelivery');
+  const billingAddressFields = document.querySelector('#billingAddressFields');
+  const invoiceIdEl = document.querySelector('#invoiceId');
+  //Payment toggle
+  const paymentRadios = checkoutForm.querySelectorAll('input[name="payment"]');
+  const cardFields = document.querySelector('#cardFields');
+  const invoiceFields = document.querySelector('#invoiceFields');
+  //------------------------------------------------------
+  // Regex stuff
+  //------------------------------------------------------
+  // Email
+  const emailEl = document.querySelector('#email');
+  const emailErrEl = document.querySelector('#err-email');
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  //Phone
+  const phoneEl = document.querySelector('#phone');
+  const phoneErrEl = document.querySelector('#err-phone');
+  const phoneRegex = /^\d{9}$/;
 
-  // cart
+  // cartstate
   let cart = [];
 
   //------------------------------------------------------
@@ -36,6 +55,7 @@ export function initCart(products) {
   closeCartBtn.addEventListener('click', () => {
     cartDialog.close();
   });
+
   cartDialog.addEventListener('close', () => {
     cartBtn.setAttribute('aria-expanded', 'false');
   });
@@ -63,10 +83,15 @@ export function initCart(products) {
     renderCart();
   });
 
+  //------------------------------------------------------
+  // Event for FORM
+  //------------------------------------------------------
+
   // Event for checkout form expanding
   checkoutBtn.addEventListener('click', () => {
     checkoutSection.hidden = false;
     checkoutBtn.setAttribute('aria-expanded', 'true');
+    updatePaymentFields();
     checkoutSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
@@ -86,6 +111,109 @@ export function initCart(products) {
     });
   });
 
+  //cardnumber formatting & regEX
+  cardNumberEl.addEventListener('input', () => {
+    let digits = cardNumberEl.value.replace(/\D/g, '');
+    //max lenght of digits
+    digits = digits.slice(0, 16);
+
+    cardNumberEl.value = digits.replace(/(.{4})/g, '$1 ').trim();
+  });
+
+  //Event for update billing and same address
+  sameAsDelivery.addEventListener('change', updateBillingAddressFields);
+
+  //Event for error validation / input wrong format
+  emailEl.addEventListener('blur', validateEmail);
+  emailEl.addEventListener('input', () => {
+    if (emailErrEl.hidden) return;
+    if (emailRegex.test(emailEl.value.trim())) validateEmail();
+  });
+
+  phoneEl.addEventListener('blur', validatePhone);
+  phoneEl.addEventListener('input', () => {
+    if (phoneErrEl.hidden) return;
+    validatePhone();
+  });
+
+  //------------------------------------------------------
+  // Functions for RegEx Validations
+  //------------------------------------------------------
+  function validateWithRegex(inputEl, errorEl, regex, fallbackHint) {
+    const value = inputEl.value.trim();
+    const hint = inputEl.placeholder || fallbackHint;
+
+    const isValid = regex.test(value);
+
+    //putting the your doing it wrong varning
+    inputEl.setAttribute('aria-invalid', String(!isValid));
+    errorEl.textContent = isValid ? '' : `Use format: ${hint}`;
+    errorEl.hidden = isValid;
+
+    return isValid;
+  }
+  //email
+  function validateEmail() {
+    return validateWithRegex(emailEl, emailErrEl, emailRegex, 'name@exampel.com');
+  }
+  //phone number
+  function validatePhone() {
+    const digitsOnly = phoneEl.value.replace(/\D/g, '');
+    const isValid = phoneRegex.test(digitsOnly);
+
+    phoneEl.setAttribute('aria-invalid', String(!isValid));
+    phoneErrEl.textContent = isValid ? '' : `Use format: ${phoneEl.placeholder || '07 123 45 67'}`;
+    phoneErrEl.hidden = isValid;
+
+    return isValid;
+  }
+
+  //------------------------------------------------------
+  // Functions for Invoice select
+  //------------------------------------------------------
+
+  function updateBillingAddressFields() {
+    const show = !sameAsDelivery.checked;
+    billingAddressFields.hidden = !show;
+
+    billingAddressFields.querySelectorAll('input, select, textarea, button').forEach(el => (el.disabled = !show));
+  }
+  if (!billingAddressFields) return;
+
+  function setFieldEnabled(container, isEnabled) {
+    if (!container) return;
+    container.querySelectorAll('input, select, textarea, button').forEach(el => {
+      el.disabled = !isEnabled;
+    });
+  }
+  //enable / disable payment method
+  function updatePaymentFields() {
+    const chosen = checkoutForm.querySelector('input[name="payment"]:checked')?.value;
+
+    const isCard = chosen === 'card';
+    const isInvoice = chosen === 'invoice';
+
+    // show / hide payment method
+    cardFields.hidden = !isCard;
+    invoiceFields.hidden = !isInvoice;
+
+    //disable inputfields in hidden method
+    setFieldEnabled(cardFields, isCard);
+    setFieldEnabled(invoiceFields, isInvoice);
+
+    // making sure hidden dont effect validation
+    if (!isInvoice) {
+      billingAddressFields.hidden = true;
+      setFieldEnabled(billingAddressFields, false);
+    } else {
+      //if invoice is choosen account for checked radio
+      updateBillingAddressFields();
+    }
+  }
+  paymentRadios.forEach(radio => {
+    radio.addEventListener('change', updatePaymentFields);
+  });
+
   //------------------------------------------------------
   // Functions for CART update
   //------------------------------------------------------
@@ -97,7 +225,7 @@ export function initCart(products) {
     return cart.reduce((sum, item) => sum + item.amount * item.price, 0);
   }
   //can adjust w/ discount & shipping (20)
-  function calcShipping(subtotal, count) {
+  function calcShipping(count) {
     if (count === 0) return 0;
     return 20; //
   }
@@ -181,6 +309,11 @@ export function initCart(products) {
 
     updateCartBadge();
   }
+
+  //Init
+  updateBillingAddressFields();
+  renderCart();
+  updatePaymentFields();
   return {
     addItem(product, amount) {
       const id = Number(product.id);
