@@ -37,18 +37,24 @@
 * koppla add knappen till varukorgen
 * Översikt av tillagda produkter
   * Plus - och minus knappar vid varje tillagd produkt
-  * remove all ikon
+  -  remove all ikon + funktionen 
+- Summera alla munkar från objekt-arrayen som man har beställt av
+- Om det är måndag och klockan är mindre än 10, gångra med 0,9 för att applicera 10 % rabatt.
+- Skriv ut texten i varukorgen
 
 # Beställningsformulär
 
 - Dialog med form
 - se till att använda Regex för att säkerställa att email, personuppgifter osv är ifyllda korrekt - om inte lägg in ett ex i labeln
 - Beställ knapp där det ska komma upp en typ av popup - tack och dina varor kommer om ( om tid finns lägg in en minutnedräkning)
-- rabbaterna & rabattkodsfält 10% på måndagar 
+- rabattkodsfält
+- nyhetsbrev radio-button - iklickat by default 
+- 
+
 
 ## Övrigt
 - meny knappen + nav? 
 * scroll to to knapp (funktion)
 - search funktionen? 
--bildspel? 
+- bildspel? 
 

@@ -255,6 +255,7 @@
         </section>
       </div>
     </main>
+
     <!-- Cart view / dialog -->
     <dialog role="dialog" id="cartDialog" class="cart-dialog" aria-labelledby="cartTitle">
       <div class="cart-dialog-inner">
@@ -295,12 +296,275 @@
             <p><span class="summary-row summary-row-total">Total</span> <strong id="cartTotal">$0</strong></p>
           </div>
           <footer class="cart-dialog-footer">
-            <button type="button" class="clear-cart">Clear my cart - Im on a diet</button>
-            <button type="button" class="check-out-btn">Checkout</button>
+            <button
+              id="checkoutBtn"
+              type="button"
+              class="check-out-btn"
+              aria-controls="checkoutSection"
+              aria-expanded="false"
+            >
+              Proceed to checkout
+            </button>
           </footer>
+
+          <section id="checkoutSection" class="checkout-section" hidden>
+            <h3 id="checkoutTitle">Checkout</h3>
+            <!-- customer information -->
+            <form id="checkoutForm" class="checkout-form" action="#">
+              <fieldset>
+                <legend><span class="sr-only">Customer details</span></legend>
+                <!-- First name -->
+                <div class="field">
+                  <label for="firstName">First name</label>
+                  <input
+                    id="firstName"
+                    autocomplete="given-name"
+                    name="firstName"
+                    type="text"
+                    required
+                    placeholder="Ima"
+                  />
+                  <p class="field-error" id="err-firstName" hidden>Enter you first name</p>
+                </div>
+                <!-- Last name -->
+                <div class="field">
+                  <label for="lastName">Last name</label>
+                  <input
+                    id="lastName"
+                    name="lastName"
+                    type="text"
+                    autocomplete="family-name"
+                    required
+                    placeholder="Donutlover"
+                  />
+                  <p class="field-error" id="err-lastName" hidden>Enter you last name</p>
+                </div>
+                <!-- Address -->
+                <div class="field">
+                  <label for="street">Street address</label>
+                  <input
+                    id="street"
+                    name="street"
+                    type="text"
+                    autocomplete="street-address"
+                    required
+                    placeholder="404 Cravings Road"
+                  />
+                  <p class="field-error" id="err-street" hidden>Enter your street address</p>
+                </div>
+                <div class="field-grid">
+                  <!-- Postal code-->
+                  <div class="field">
+                    <label for="postalCode">Postal code</label>
+                    <input
+                      id="postalCode"
+                      name="postalCode"
+                      type="text"
+                      inputmode="numeric"
+                      autocomplete="postal-code"
+                      required
+                      placeholder="123 45"
+                    />
+                    <p class="field-error" id="err-postalCode" hidden>Enter valid postal code</p>
+                  </div>
+                  <!-- City -->
+                  <div class="field">
+                    <label for="city">City</label>
+                    <input
+                      id="city"
+                      name="city"
+                      type="text"
+                      autocomplete="address-level2"
+                      required
+                      placeholder="Sprinkleton"
+                    />
+                    <p class="field-error" id="err-city" hidden>Enter your city</p>
+                  </div>
+                </div>
+                <!-- Door code - optional -->
+                <div class="field">
+                  <label for="doorCode">Door code (optional)</label>
+                  <input id="doorCode" name="doorCode" type="text" autocomplete="off" />
+                </div>
+                <div class="field-grid">
+                  <!-- phone number -->
+                  <div class="field">
+                    <label for="phone">Mobile</label>
+                    <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="+46737773777" />
+                    <p class="field-error" id="err-phone" hidden>Enter valid phone number</p>
+                  </div>
+                  <!-- email -->
+                  <div class="field">
+                    <label for="email">Email</label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      autocomplete="email"
+                      required
+                      placeholder="name@example.com"
+                    />
+                    <p class="field-error" id="err-email" hidden>Enter valid email</p>
+                  </div>
+                </div>
+              </fieldset>
+              <!-- Payment method -->
+              <fieldset class="payment">
+                <legend>Payment method</legend>
+
+                <div class="payment-choice">
+                  <label class="payment-radio">
+                    <input type="radio" name="payment" value="card" checked />
+                    Card
+                  </label>
+
+                  <label class="payment-radio">
+                    <input type="radio" name="payment" value="invoice" />
+                    Invoice
+                  </label>
+                </div>
+
+                <!-- Card fields -->
+                <div id="cardFields" class="payment-fields" data-payment="card">
+                  <div class="field">
+                    <label for="cardNumber">Card number</label>
+                    <input
+                      id="cardNumber"
+                      name="cardNumber"
+                      type="text"
+                      inputmode="numeric"
+                      autocomplete="cc-number"
+                      placeholder="XXXX XXXX XXXX XXXX"
+                    />
+                  </div>
+
+                  <div class="field-grid">
+                    <!-- Expiry dates -->
+                    <div class="field exp-field">
+                      <label for="cardExpMonth">Expiry dates</label>
+                      <select id="cardExpMonth" name="cardExpMonth" autocomplete="cc-exp-month">
+                        <option value="" selected disabled>Month</option>
+                        <option value="01">01</option>
+                        <option value="02">02</option>
+                        <option value="03">03</option>
+                        <option value="04">04</option>
+                        <option value="05">05</option>
+                        <option value="06">06</option>
+                        <option value="07">07</option>
+                        <option value="08">08</option>
+                        <option value="09">09</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                      </select>
+
+                      <select id="cardExpYear" name="cardExpYear" autocomplete="cc-exp-year">
+                        <option value="" selected disabled>Year</option>
+                        <option value="2026">2024</option>
+                        <option value="2026">2025</option>
+                        <option value="2026">2026</option>
+                        <option value="2027">2027</option>
+                        <option value="2028">2028</option>
+                        <option value="2029">2029</option>
+                        <option value="2030">2030</option>
+                        <option value="2031">2031</option>
+                        <option value="2032">2032</option>
+                        <option value="2033">2033</option>
+                        <option value="2034">2034</option>
+                        <option value="2035">2035</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <p class="field-hint">*Card details are not able to be validated</p>
+                </div>
+
+                <!-- Invoice fields -->
+                <div id="invoiceFields" class="payment-fields" data-payment="invoice" hidden>
+                  <div class="field">
+                    <label for="invoiceId">Invoice ID (required)</label>
+                    <input id="invoiceId" name="invoiceId" type="text" inputmode="numeric" autocomplete="off" />
+                    <p class="field-error" id="err-invoiceId" hidden>Enter a valid invoice ID</p>
+                  </div>
+
+                  <div class="field">
+                    <label for="invoiceRef">Reference / note (optional)</label>
+                    <input id="invoiceRef" name="invoiceRef" type="text" autocomplete="off" />
+                  </div>
+
+                  <div class="field checkbox-field">
+                    <input id="billingSameAsDelivery" name="billingSameAsDelivery" type="checkbox" checked />
+                    <label for="billingSameAsDelivery">Billing address is the same as delivery</label>
+                  </div>
+
+                  <div id="billingAddressFields" class="payment-fields" hidden>
+                    <div class="field">
+                      <label for="billingStreet">Billing street address</label>
+                      <input
+                        id="billingStreet"
+                        name="billingStreet"
+                        type="text"
+                        autocomplete="billing street-address"
+                      />
+                      <p class="field-error" id="err-billingStreet" hidden>Enter a billing street address.</p>
+                    </div>
+
+                    <div class="field">
+                      <label for="billingPostal">Billing ZIP / postal code</label>
+                      <input
+                        id="billingPostal"
+                        name="billingPostal"
+                        type="text"
+                        inputmode="numeric"
+                        autocomplete="billing postal-code"
+                      />
+                      <p class="field-error" id="err-billingPostal" hidden>Enter a valid ZIP / postal code.</p>
+                    </div>
+
+                    <div class="field">
+                      <label for="billingCity">Billing city</label>
+                      <input id="billingCity" name="billingCity" type="text" autocomplete="billing address-level2" />
+                      <p class="field-error" id="err-billingCity" hidden>Enter a billing city.</p>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+              <!-- Consent & actions -->
+              <fieldset class="checkout-consent">
+                <legend><span class="sr-only">Consents</span></legend>
+                <!-- GDPR -->
+                <div class="field checkbox-field">
+                  <input id="gdprConsent" name="gdprConsent" type="checkbox" required />
+                  <label for="gdprConsent">I agree to the processing of my personal data (required)</label>
+                </div>
+                <p class="field-error" id="err-gdprConsent" hidden>You must accept this to place your order.</p>
+
+                <!-- Newsletter (checked by default) -->
+                <div class="field checkbox-field">
+                  <input id="newsletter" name="newsletter" type="checkbox" checked />
+                  <label for="newsletter">Send me some sweet updates and keep me in the loop</label>
+                </div>
+                <!-- Discount code -->
+                <fieldset>
+                  <legend><span class="sr-only">Discount code</span></legend>
+                  <div class="field">
+                    <label for="discountCode">Discount code</label>
+                    <input id="discountCode" name="discountCode" type="text" autocomplete="off" />
+                    <p class="field-hint">Optional - if valid, your discount will show at checkout</p>
+                  </div>
+                </fieldset>
+                <!-- action buttons -->
+                <div class="checkout-actions">
+                  <button type="submit" class="place-order-btn" id="placeOrderBtn" disabled>Place order</button>
+                  <button type="reset" class="clear-cart">Clear order</button>
+                </div>
+              </fieldset>
+            </form>
+          </section>
         </div>
       </div>
     </dialog>
+
     <!-- Footer -->
     <footer class="site-footer">
       <section class="site-footer-inner">

@@ -15,6 +15,9 @@ export function initCart(products) {
   const cartBadgeEl = document.querySelectorAll('.cart-badge');
   const cartStatusEl = document.querySelector('#cartStatus');
 
+  const checkoutBtn = document.querySelector('#checkoutBtn');
+  const checkoutSection = document.querySelector('#checkoutSection');
+
   // cart
   let cart = [];
 
@@ -55,6 +58,13 @@ export function initCart(products) {
     if (cart[index] && cart[index].amount <= 0) cart.splice(index, 1);
 
     renderCart();
+  });
+
+  // Event for checkout form expanding
+  checkoutBtn.addEventListener('click', () => {
+    checkoutSection.hidden = false;
+    checkoutBtn.setAttribute('aria-expanded', 'true');
+    checkoutSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
   //------------------------------------------------------

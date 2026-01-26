@@ -10,7 +10,6 @@ h2,
 h4,
 h6 {
   font-family: $font-family-titles;
-  text-transform: uppercase;
 }
 
 h2,
@@ -501,13 +500,78 @@ button {
     display: flex;
     gap: 1rem;
     padding-bottom: 2rem;
-    .clear-cart {
-      background-color: transparent;
-      color: $color-blue;
-      border: 2px solid $color-blue;
-    }
     .check-out-btn {
       background-color: $color-pink;
+    }
+  }
+
+  .checkout-section {
+    margin-top: 3rem;
+    h3 {
+      font-size: $fs-h2;
+      text-align: center;
+      font-family: $font-family-titles;
+      color: $color-pink;
+    }
+    .checkout-form {
+      margin-top: 2rem;
+      display: grid;
+      gap: 2rem;
+
+      .field {
+        display: grid;
+        gap: 1rem;
+        padding-block: 0.5rem;
+      }
+      label {
+        display: block;
+      }
+      input,
+      select,
+      textarea {
+        padding: 0.3rem;
+        border: 2px solid $color-dark;
+        border-radius: 5px;
+        font-family: $font-family-small;
+      }
+      p {
+        font-family: $font-family-small;
+      }
+      .payment {
+        legend {
+          margin-bottom: 0.5rem;
+        }
+        .payment-choice {
+          font-family: $font-family-small;
+          display: flex;
+          gap: 1.5rem;
+          padding-block: 0.5rem;
+        }
+        .exp-field {
+          display: flex;
+          align-items: center;
+          margin-bottom: 1rem;
+        }
+      }
+      .checkout-consent {
+        .checkbox-field {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+        }
+      }
+      // Buttons
+      .checkout-actions {
+        margin-block: 1rem;
+        .place-order-btn {
+          background-color: $color-pink;
+        }
+        .clear-cart {
+          background-color: transparent;
+          color: $color-blue;
+          border: 2px solid $color-blue;
+        }
+      }
     }
   }
 }
