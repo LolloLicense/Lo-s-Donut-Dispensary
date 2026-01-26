@@ -558,11 +558,12 @@ button {
           display: flex;
           align-items: center;
           gap: 0.5rem;
+          margin-bottom: 1rem;
         }
       }
       // Buttons
       .checkout-actions {
-        margin: 1rem 0 2rem 0;
+        margin: 2rem 0 3rem 0;
         display: flex;
         justify-content: end;
         gap: 1rem;
