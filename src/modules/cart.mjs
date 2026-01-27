@@ -29,6 +29,12 @@ export function initCart(products) {
   const paymentRadios = checkoutForm.querySelectorAll('input[name="payment"]');
   const cardFields = document.querySelector('#cardFields');
   const invoiceFields = document.querySelector('#invoiceFields');
+  // Order confirm dialog
+  const orderDialog = document.querySelector('#orderConfirmDialog');
+  const orderItemsEl = document.querySelector('#orderItems');
+  const orderEtaEl = document.querySelector('#orderConfirmEta');
+  const orderCloseBtn = document.querySelector('#orderConfirmClose');
+  const orderTotalEl = document.querySelector('#orderConfirmTotal');
 
   //------------------------------------------------------
   // Guards
@@ -119,12 +125,17 @@ export function initCart(products) {
   //Event for update billing and same address
   sameAsDelivery.addEventListener('change', updateBillingAddressFields);
 
+  // Event for closing order confirm om button
+  orderCloseBtn?.addEventListener('click', () => {
+    orderDialog.close();
+  });
+
   //------------------------------------------------------
   // Cart wiggle
   //------------------------------------------------------
 
   function wiggleCart() {
-    const carts = document.querySelectorAll('.cart-btn, buy-btn');
+    const carts = document.querySelectorAll('.cart-btn');
     carts.forEach(btn => {
       btn.classList.remove('is-wiggling');
       void btn.offsetWidth;
@@ -187,6 +198,14 @@ export function initCart(products) {
   //------------------------------------------------------
   function getCartCount() {
     return cart.reduce((sum, item) => sum + item.amount, 0);
+  }
+  // checkout btn not click-able if no items in cart
+  function updateCheckoutBtnState() {
+    const hasItems = getCartCount() > 0;
+
+    checkoutBtn.disabled = !hasItems;
+    checkoutBtn.setAttribute('aria-disabled', String(!hasItems));
+    checkoutBtn.classList.toggle('is-disabled', !hasItems);
   }
 
   function calcSubTotal() {
@@ -276,11 +295,47 @@ export function initCart(products) {
     cartTotalEl.textContent = `$${total.toFixed(2)}`;
 
     updateCartBadge();
+    updateCheckoutBtnState();
+  }
+
+  //order confirm sturff
+
+  let etaTimerId = null;
+
+  // function for the countdown i order confirm dialog
+  function startEtaCount(seconds = 20 * 60) {
+    if (!orderEtaEl) return;
+
+    clearInterval(etaTimerId);
+
+    etaTimerId = setInterval(() => {
+      // Math of minuites & seconds
+      const min = String(Math.floor(seconds / 60)).padStart(2, '0');
+      const sec = String(seconds % 60).padStart(2, '0');
+      // visulas of the countdown
+      orderEtaEl.textContent = `${min}:${sec}`;
+
+      seconds -= 1;
+      if (seconds < 0) {
+        clearInterval(etaTimerId);
+      }
+    }, 1000);
+  }
+  //function to display the confirmation dialog and render all content that showed
+  function showOrderConfirm() {
+    if (!orderDialog) return;
+    startEtaCount();
+    orderDialog.showModal();
   }
 
   //Init
-  initValidation(checkoutForm);
+  initValidation(checkoutForm, {
+    onValidSubmit: () => {
+      showOrderConfirm();
+    },
+  });
   updateBillingAddressFields();
+  updateCheckoutBtnState();
   renderCart();
   updatePaymentFields();
 

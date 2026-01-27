@@ -49,7 +49,7 @@ function setFieldState(inputEl, isValid, hint = '') {
 //------------------------------------------------------
 
 //connects validation to checkoutform
-export function initValidation(checkoutForm) {
+export function initValidation(checkoutForm, { onValidSubmit } = {}) {
   // making sure that where acually got inputfield
   if (!(checkoutForm instanceof HTMLFormElement)) return;
 
@@ -86,7 +86,7 @@ export function initValidation(checkoutForm) {
       const isValid = inputEl.checked === true;
       //only show error if user has visited the field
       if (showError && visited.has(inputEl)) {
-        setFieldState(inputEl, isValid, inputEl.placeholder || 'Required');
+        setFieldState(inputEl, isValid);
       }
       return isValid;
     }
@@ -145,6 +145,7 @@ export function initValidation(checkoutForm) {
   });
   // shows all errors / wrog inputs & stops submits & moves focus to first error
   checkoutForm.addEventListener('submit', e => {
+    e.preventDefault();
     let firstInvalid = null;
 
     fields.forEach(cfg => {
@@ -158,9 +159,10 @@ export function initValidation(checkoutForm) {
     });
     //if something wrongfully printed in fields - stop submit & fokus on first error
     if (firstInvalid) {
-      e.preventDefault();
       firstInvalid.focus();
+      return;
     }
+    onValidSubmit?.();
   });
   //init state
   updateSubmitState();

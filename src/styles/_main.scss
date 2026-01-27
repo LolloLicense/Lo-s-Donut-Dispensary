@@ -643,6 +643,53 @@ button {
     }
   }
 }
+
+//------------------------------------------------------
+// Order confirmation dialog
+//------------------------------------------------------
+.order-confirm {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 1rem;
+  border: 0;
+  inset: 0;
+  max-width: none;
+  max-height: none;
+
+  .order-confirm-inner {
+    width: 100%;
+    height: 100%;
+    background-color: $color-light;
+    color: $color-dark;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+    .cart-items {
+      display: flex;
+      gap: 3rem;
+    }
+    h2 {
+      color: $color-green;
+      font-family: $font-family-titles;
+    }
+    p {
+      max-width: 600px;
+    }
+    span {
+      font-family: $font-family-small;
+    }
+    .order-confirm__eta {
+      margin-block: 2rem;
+      font-family: $font-family-titles;
+      font-size: $fs-h1;
+      color: $color-pink;
+    }
+  }
+}
 //------------------------------------------------------
 // FOOTER
 //------------------------------------------------------
@@ -766,6 +813,8 @@ button {
 //------------------------------------------------------
 // Animations
 //------------------------------------------------------
+
+//  Cart wiggle animation
 @keyframes cart-wiggle {
   0% {
     transform: translateX(0) rotate(0);
@@ -786,13 +835,40 @@ button {
     transform: translateX(0) rotate(0);
   }
 }
-
 .is-wiggling {
   animation: cart-wiggle 280ms ease-in-out;
 }
 
+//  Order confirm logo bounce
 @media (prefers-reduced-motion: reduce) {
   .is-wiggling {
+    animation: none;
+  }
+}
+@keyframes logo-bounce {
+  0%,
+  100% {
+    transform: translateY(-7px);
+  }
+  40% {
+    transform: translateY(-8px);
+  }
+  70% {
+    transform: translateY(-6px);
+  }
+  85% {
+    transform: translateY(-5px);
+  }
+}
+.order-confirm-logo {
+  animation-name: logo-bounce;
+  animation-duration: 900ms;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .order-confirm-logo {
     animation: none;
   }
 }
