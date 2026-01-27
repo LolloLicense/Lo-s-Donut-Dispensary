@@ -571,9 +571,35 @@ button {
         font-family: $font-family-small;
       }
       .phone-field {
-        display: flex;
-        align-items: center;
+        display: grid;
+        grid-template-columns: auto 1fr;
         gap: 0.5rem;
+        align-items: center;
+      }
+      .checkbox-field {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 0.75rem; // rad/kolumn-gap
+
+        input[type='checkbox'] {
+          order: 1;
+        }
+
+        label {
+          order: 2;
+        }
+
+        .field-error {
+          order: 3;
+          flex-basis: 100%; // gör att den hamnar på egen rad under
+          margin: 0.25rem 0 0 0; // liten spacing uppåt
+        }
+      }
+
+      .phone-field .field-error {
+        grid-column: 1 / -1;
+        margin-top: 0.25rem;
       }
       .field.has-error input {
         border: 2px solid $color-pink;
@@ -603,6 +629,10 @@ button {
         gap: 1rem;
         .place-order-btn {
           background-color: $color-pink;
+        }
+        .place-order-btn.is-disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
         }
         .clear-cart {
           background-color: transparent;

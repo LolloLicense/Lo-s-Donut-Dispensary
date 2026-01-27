@@ -385,6 +385,7 @@
                   <label for="doorCode">Door code (optional)</label>
                   <input id="doorCode" name="doorCode" type="text" autocomplete="off" />
                 </div>
+                <!-- Phone number -->
                 <div class="field-grid">
                   <!-- phone number -->
                   <div class="field">
@@ -399,8 +400,8 @@
                         required
                         placeholder="73 777 37 77"
                       />
+                      <p class="field-error" id="err-phone" hidden>Enter valid phone number</p>
                     </div>
-                    <p class="field-error" id="err-phone" hidden>Enter valid phone number</p>
                   </div>
                   <!-- email -->
                   <div class="field">
@@ -524,6 +525,7 @@
                         name="billingStreet"
                         type="text"
                         autocomplete="billing street-address"
+                        placeholder="404 Cravings Road"
                       />
                       <p class="field-error" id="err-billingStreet" hidden>Enter a billing street address.</p>
                     </div>
@@ -536,13 +538,20 @@
                         type="text"
                         inputmode="numeric"
                         autocomplete="billing postal-code"
+                        placeholder="123 45"
                       />
                       <p class="field-error" id="err-billingPostal" hidden>Enter a valid ZIP / postal code.</p>
                     </div>
 
                     <div class="field">
                       <label for="billingCity">Billing city</label>
-                      <input id="billingCity" name="billingCity" type="text" autocomplete="billing address-level2" />
+                      <input
+                        id="billingCity"
+                        name="billingCity"
+                        type="text"
+                        autocomplete="billing address-level2"
+                        placeholder="Sprikelton"
+                      />
                       <p class="field-error" id="err-billingCity" hidden>Enter a billing city.</p>
                     </div>
                   </div>
@@ -554,9 +563,9 @@
                 <!-- GDPR -->
                 <div class="field checkbox-field">
                   <input id="gdprConsent" name="gdprConsent" type="checkbox" required />
+                  <p class="field-error" id="err-gdprConsent" hidden>You must accept this to place your order.</p>
                   <label for="gdprConsent">I agree to the processing of my personal data (required)</label>
                 </div>
-                <p class="field-error" id="err-gdprConsent" hidden>You must accept this to place your order.</p>
 
                 <!-- Newsletter (checked by default) -->
                 <div class="field checkbox-field">
@@ -567,7 +576,7 @@
                 <fieldset>
                   <legend><span class="sr-only">Discount code (optional)</span></legend>
                   <div class="field">
-                    <label for="discountCode">Discount code - if you so lucky</label>
+                    <label for="discountCode">Discount code - if your so lucky</label>
                     <input id="discountCode" name="discountCode" type="text" autocomplete="off" />
                   </div>
                 </fieldset>
