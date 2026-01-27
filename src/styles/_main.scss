@@ -710,6 +710,10 @@ button {
   }
 }
 
+//------------------------------------------------------
+// Respinsive styles
+//------------------------------------------------------
+
 @media screen and (min-width: 620px) {
   .section-header {
     p {
@@ -756,5 +760,39 @@ button {
   }
   .products-wrapper {
     margin-inline: 1rem;
+  }
+}
+
+//------------------------------------------------------
+// Animations
+//------------------------------------------------------
+@keyframes cart-wiggle {
+  0% {
+    transform: translateX(0) rotate(0);
+  }
+  15% {
+    transform: translateX(-2px) rotate(-2deg);
+  }
+  30% {
+    transform: translateX(2px) rotate(2deg);
+  }
+  45% {
+    transform: translateX(-2px) rotate(-2deg);
+  }
+  60% {
+    transform: translateX(2px) rotate(2deg);
+  }
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+}
+
+.is-wiggling {
+  animation: cart-wiggle 280ms ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-wiggling {
+    animation: none;
   }
 }

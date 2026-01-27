@@ -120,6 +120,19 @@ export function initCart(products) {
   sameAsDelivery.addEventListener('change', updateBillingAddressFields);
 
   //------------------------------------------------------
+  // Cart wiggle
+  //------------------------------------------------------
+
+  function wiggleCart() {
+    const carts = document.querySelectorAll('.cart-btn, buy-btn');
+    carts.forEach(btn => {
+      btn.classList.remove('is-wiggling');
+      void btn.offsetWidth;
+      btn.classList.add('is-wiggling');
+    });
+  }
+
+  //------------------------------------------------------
   // Functions for Invoice select
   //------------------------------------------------------
 
@@ -282,6 +295,7 @@ export function initCart(products) {
         cart[index].amount += amount;
       }
       renderCart();
+      wiggleCart();
     },
   };
 }
