@@ -204,6 +204,18 @@ button {
       color: $color-light;
       max-width: 900px;
     }
+    .deals-title {
+      font-family: $font-family-titles;
+      font-size: $fs-h4;
+    }
+
+    li {
+      padding-top: 1rem;
+      color: $color-light;
+      line-height: 1.1;
+      font-size: 1rem;
+    }
+
     .filter-btns {
       display: flex;
       justify-content: center;
@@ -353,7 +365,7 @@ button {
     place-items: center;
     color: $color-blue;
     font-family: $font-family-base;
-    width: 1rem;
+    width: 1.3rem;
   }
   /* Chrome / Safari / Edge */
   .qty__input::-webkit-outer-spin-button,
@@ -421,6 +433,9 @@ button {
 
   .cart-header {
     display: flex;
+    background-color: $color-light;
+    position: sticky;
+    height: auto;
     justify-content: end;
   }
   .cart-dialog-inner {

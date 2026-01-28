@@ -175,10 +175,13 @@
           <div class="product-section-header">
             <div class="section-header-inner">
               <h2>Shop now - sugar rush soon</h2>
-              <p>
-                Pick your donuts, stack your cart, and get them delivered stght to your door. Go 10+ of one flavor for a
-                tasty discount.
-              </p>
+              <p>Pick your donuts, stack your cart, and get them delivered straight to your door.</p>
+              <p class="deals-title">Sweet Dispensary Deals</p>
+              <ul>
+                <li>Go 10+ of one flavor for a tasty 10% discount.</li>
+                <li>15+ donuts total - Shipping goes free!</li>
+                <li>Garfield hates Mondays — we don't. Monday Morning Discount: 10% off before 10:00</li>
+              </ul>
               <div class="filter-btns">
                 <button id="veganFilterBtn" class="filterbtn">Vegan</button>
                 <button id="glutenFreeFilterBtn" class="filterbtn">Gluten Free</button>
@@ -257,28 +260,28 @@
 
     <!-- Cart view / dialog -->
     <dialog role="dialog" id="cartDialog" class="cart-dialog" aria-labelledby="cartTitle">
+      <header class="cart-header">
+        <button class="close-cart-btn" aria-label="Close cart" type="button" autofocus>
+          <svg
+            aria-hidden="true"
+            focusable="false"
+            width="14"
+            height="14"
+            viewBox="0 0 14 14"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M0.999994 1.00001L12.3137 12.3137M12.3137 1.00001L0.999994 12.3137"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </header>
       <div class="cart-dialog-inner">
-        <header class="cart-header">
-          <button class="close-cart-btn" aria-label="Close cart" type="button" autofocus>
-            <svg
-              aria-hidden="true"
-              focusable="false"
-              width="14"
-              height="14"
-              viewBox="0 0 14 14"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M0.999994 1.00001L12.3137 12.3137M12.3137 1.00001L0.999994 12.3137"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </button>
-        </header>
         <div class="cart-hero">
           <h2 id="cartTitle">Your Sugar Cart - Ready to Dispense</h2>
           <p>Confirm your dosage of donuts—10+ of one flavor unlocks a tasty discount.</p>
@@ -291,6 +294,7 @@
           <ul id="cartItems" class="cart-items" aria-label="Cart items"></ul>
           <div class="cart-summary" aria-label="Cart Summary">
             <p><span class="summary-row">Subtotal</span> <strong id="cartSubtotal">$0</strong></p>
+            <p id="discountRow"><span class="summary-row">Discount</span> <strong id="cartDiscount">$0.00</strong></p>
             <p><span class="summary-row">Shipping</span> <strong id="cartShipping">$0</strong></p>
             <p><span class="summary-row summary-row-total">Total</span> <strong id="cartTotal">$0</strong></p>
           </div>
@@ -323,7 +327,7 @@
                     required
                     placeholder="Ima"
                   />
-                  <p class="field-error" id="err-firstName" hidden>Enter you first name</p>
+                  <p class="field-error" id="err-firstName" hidden>Enter your first name</p>
                 </div>
                 <!-- Last name -->
                 <div class="field">
@@ -336,7 +340,7 @@
                     required
                     placeholder="Donutlover"
                   />
-                  <p class="field-error" id="err-lastName" hidden>Enter you last name</p>
+                  <p class="field-error" id="err-lastName" hidden>Enter your last name</p>
                 </div>
                 <!-- Address -->
                 <div class="field">

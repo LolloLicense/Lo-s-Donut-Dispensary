@@ -1,14 +1,14 @@
 //------------------------------------------------------
-//Regex patterns - (swedish postal code & personal number.)
+//Regex patterns
 //------------------------------------------------------
 const patterns = {
   firstName: /^.{2,50}$/,
   lastName: /^.{2,50}$/,
   street: /^.{2,80}$/,
-  postalCode: /^\d{3}\s?\d{2}$/,
+  postalCode: /^\d{3}\s?\d{2}$/, // swedish format
   city: /^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ\s'-]{1,49}$/,
   email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,
-  phoneSE: /^\d{9}$/,
+  phoneSE: /^\d{9}$/, // Swedish format
   invoiceId: /^(?:19|20)\d{2}[- ]?(?:0[1-9]|1[0-2])[- ]?(?:0[1-9]|[12]\d|3[01])[- ]?\d{4}$/,
 };
 
@@ -24,24 +24,35 @@ function getErrorEl(inputEl) {
   // lifewest
   return inputEl.closest('.field')?.querySelector('.field-error') ?? null;
 }
-//function for what to write out when wrong input( valid & invalid)
+
+// function for my errortext
+function getBaseText(errEl) {
+  if (!errEl.dataset.base) errEl.dataset.base = errEl.textContent.trim();
+  return errEl.dataset.base || 'Invalid value';
+}
+
+//function for how to write basetext out when wrong input( valid & invalid)
 function setFieldState(inputEl, isValid, hint = '') {
   const errEl = getErrorEl(inputEl);
-
+  //Marking correct state
   inputEl.setAttribute('aria-invalid', String(!isValid));
-  // puts invalid class om element
+  // toggle invalid class on element
   inputEl.closest('.field')?.classList.toggle('is-invalid', !isValid);
 
-  //hides and shows errortext
+  //if nothing compares - abort mission
   if (!errEl) return;
+  //if all is correctly typed hide errortext and restets textcontent
   if (isValid) {
     errEl.hidden = true;
     errEl.textContent = '';
-  } // using the placeholder/hint just in case
-  else {
-    errEl.hidden = false;
-    errEl.textContent = `Use format: ${hint}`;
+    return;
   }
+  // if not correctly typed field get errortext
+  const baseText = getBaseText(errEl);
+  //and then show it
+  errEl.hidden = false;
+  // how errortext is written
+  errEl.textContent = `${baseText} e.g. ${hint}`;
 }
 
 //------------------------------------------------------

@@ -1,4 +1,12 @@
 import { initValidation } from './validation.mjs';
+import {
+  calcRawSubTotal,
+  calcMondayDiscount,
+  calcSubTotal,
+  calcShipping,
+  calcLineTotal,
+  calcDiscount,
+} from './pricingRules.mjs';
 //------------------------------------------------------
 // Dialog & Cart
 //------------------------------------------------------
@@ -12,6 +20,8 @@ export function initCart(products) {
   const cartSubtotalEl = document.querySelector('#cartSubtotal');
   const cartShippingEl = document.querySelector('#cartShipping');
   const cartTotalEl = document.querySelector('#cartTotal');
+  const cartDiscountEl = document.querySelector('#cartDiscount');
+  const discountRowLabel = document.querySelector('#discountRow .summary-row');
 
   const cartBadgeEl = document.querySelectorAll('.cart-badge');
   const cartStatusEl = document.querySelector('#cartStatus');
@@ -48,6 +58,7 @@ export function initCart(products) {
   //------------------------------------------------------
   // Event for Dialog & Cart
   //------------------------------------------------------
+
   //open modal
   cartBtn.addEventListener('click', () => {
     cartDialog.showModal();
@@ -196,6 +207,7 @@ export function initCart(products) {
   //------------------------------------------------------
   // Functions for CART update
   //------------------------------------------------------
+
   function getCartCount() {
     return cart.reduce((sum, item) => sum + item.amount, 0);
   }
@@ -206,15 +218,6 @@ export function initCart(products) {
     checkoutBtn.disabled = !hasItems;
     checkoutBtn.setAttribute('aria-disabled', String(!hasItems));
     checkoutBtn.classList.toggle('is-disabled', !hasItems);
-  }
-
-  function calcSubTotal() {
-    return cart.reduce((sum, item) => sum + item.amount * item.price, 0);
-  }
-  //can adjust w/ discount & shipping (20)
-  function calcShipping(subtotal, count) {
-    if (count === 0) return 0;
-    return 20; //
   }
 
   function updateCartBadge() {
@@ -244,7 +247,7 @@ export function initCart(products) {
       //HTML in cart list
       cartItemEl.innerHTML = cart
         .map(item => {
-          const lineTotal = item.amount * item.price;
+          const lineTotal = calcLineTotal(item);
           return `
       <li class="cart-item" data-id="${item.id}"> 
         <p class="cart-item-name">${item.name}</p>
@@ -284,21 +287,56 @@ export function initCart(products) {
         .join('');
     }
 
-    // SUMS / TOTALS
-    const subtotal = calcSubTotal();
+    // Discounts / sums / shipping / text in my cart
     const count = getCartCount();
-    const shipping = calcShipping(subtotal, count);
-    const total = subtotal + shipping;
 
-    cartSubtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+    const bulkDiscount = calcDiscount(cart);
+    const rawSubtotal = calcRawSubTotal(cart);
+    const subtotalAfterBulk = rawSubtotal - bulkDiscount;
+
+    // TEST: fake Monday 09:30
+    const fakeNow = new Date('2026-02-02T09:30:00'); // måndag
+    const mondayDiscount = calcMondayDiscount(subtotalAfterBulk, fakeNow);
+    // const mondayDiscount = calcMondayDiscount(subtotalAfterBulk, new Date());
+    const totalDiscount = bulkDiscount + mondayDiscount;
+
+    const subtotalAfterDiscount = rawSubtotal - totalDiscount;
+
+    const shipping = calcShipping(subtotalAfterDiscount, count);
+    const total = subtotalAfterDiscount + shipping;
+
+    cartSubtotalEl.textContent = `$${rawSubtotal.toFixed(2)}`;
+    cartDiscountEl.textContent = `-$${totalDiscount.toFixed(2)}`;
     cartShippingEl.textContent = `$${shipping.toFixed(2)}`;
     cartTotalEl.textContent = `$${total.toFixed(2)}`;
+
+    const hasBulk = bulkDiscount > 0;
+    const hasMonday = mondayDiscount > 0;
+    const hasFreeShipping = shipping === 0 && count >= 15;
+
+    if (hasBulk && hasMonday && hasFreeShipping) {
+      discountRowLabel.textContent = 'BINGO! You unlocked ALL deals 🎉';
+    } else if (hasFreeShipping && (hasBulk || hasMonday)) {
+      discountRowLabel.textContent = 'Nice! Free shipping + extra discount ✨';
+    } else if (hasFreeShipping) {
+      discountRowLabel.textContent = 'Perk: 15+ donuts — Free shipping';
+    } else if (hasMonday && hasBulk) {
+      discountRowLabel.textContent = 'Discount: Monday -10% & 10+ of one flavor -10%';
+    } else if (hasMonday) {
+      discountRowLabel.textContent = 'Discount: Monday morning -10%';
+    } else if (hasBulk) {
+      discountRowLabel.textContent = 'Discount: 10+ of one flavor -10%';
+    } else {
+      discountRowLabel.textContent = 'Discount';
+    }
 
     updateCartBadge();
     updateCheckoutBtnState();
   }
 
-  //order confirm sturff
+  //------------------------------------------------------
+  // Confirm order dialog
+  //------------------------------------------------------
 
   let etaTimerId = null;
 
@@ -328,7 +366,9 @@ export function initCart(products) {
     orderDialog.showModal();
   }
 
-  //Init
+  //------------------------------------------------------
+  // Inits
+  //------------------------------------------------------
   initValidation(checkoutForm, {
     onValidSubmit: () => {
       showOrderConfirm();
