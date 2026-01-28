@@ -557,6 +557,7 @@ button {
       p {
         font-family: $font-family-small;
       }
+
       .payment {
         legend {
           margin-bottom: 0.5rem;
@@ -566,6 +567,9 @@ button {
           display: flex;
           gap: 1.5rem;
           padding-block: 0.5rem;
+        }
+        p {
+          color: $color-pink;
         }
         .exp-field {
           display: flex;
@@ -703,6 +707,10 @@ button {
       font-size: $fs-h1;
       color: $color-pink;
     }
+  }
+  .payment-radio.is-disabled {
+    opacity: 0.5;
+    pointer-events: none;
   }
 }
 //------------------------------------------------------

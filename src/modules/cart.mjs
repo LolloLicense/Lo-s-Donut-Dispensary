@@ -29,12 +29,19 @@ export function initCart(products) {
   // Form stuff
   const checkoutBtn = document.querySelector('#checkoutBtn');
   const checkoutSection = document.querySelector('#checkoutSection');
-  // const clearCartBtn = document.querySelector('#clearCartBtn');
+
   const checkoutForm = document.querySelector('#checkoutForm');
   const cardNumberEl = document.querySelector('#cardNumber');
   const sameAsDelivery = document.querySelector('#billingSameAsDelivery');
   const billingAddressFields = document.querySelector('#billingAddressFields');
   const invoiceIdEl = document.querySelector('#invoiceId');
+  // Limit for invocie option
+  const INVOICE_LIMIT = 80;
+  //Radio input for invoice elements
+  const invoiceRadio = checkoutForm.querySelector('input[name="payment"][value="invoice"]');
+  const cardRadio = checkoutForm.querySelector('input[name="payment"][value="card"]');
+  const invoiceLabel = invoiceRadio?.closest('label');
+  const invoiceLimitHint = document.querySelector('#invoiceLimitHint');
   //Payment toggle
   const paymentRadios = checkoutForm.querySelectorAll('input[name="payment"]');
   const cardFields = document.querySelector('#cardFields');
@@ -205,6 +212,30 @@ export function initCart(products) {
   });
 
   //------------------------------------------------------
+  // Functions for invoice LIMIT
+  //------------------------------------------------------
+  function updateInvoiceOptions(total) {
+    // lifewest - not found - do nothing
+    if (!invoiceRadio) return;
+
+    //blocker
+    const blockInvoice = total > INVOICE_LIMIT;
+    // disable radio button for invoice
+    invoiceRadio.disabled = blockInvoice;
+    invoiceRadio.setAttribute('aria-disabled', String(blockInvoice));
+    //toggle for css style disabled
+    invoiceLabel?.classList.toggle('is-disabled', blockInvoice);
+    // a11y text when disabled
+    if (invoiceLimitHint) invoiceLimitHint.hidden = !blockInvoice;
+
+    //if user already has checked invoice and after up the total sum - change
+    if (blockInvoice && invoiceRadio.checked && cardRadio) {
+      cardRadio.checked = true;
+      updatePaymentFields();
+    }
+  }
+
+  //------------------------------------------------------
   // Functions for CART update
   //------------------------------------------------------
 
@@ -305,6 +336,8 @@ export function initCart(products) {
 
     const shipping = calcShipping(subtotalAfterDiscount, count);
     const total = subtotalAfterDiscount + shipping;
+
+    updateInvoiceOptions(total);
 
     cartSubtotalEl.textContent = `$${rawSubtotal.toFixed(2)}`;
     cartDiscountEl.textContent = `-$${totalDiscount.toFixed(2)}`;
