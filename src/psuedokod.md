@@ -61,12 +61,11 @@
 
 ## Övrigt
 
-- order confirm 
+* order confirm 
 - meny knappen + nav?
 
 * scroll to to knapp (funktion)
 
-- search funktionen?
+- search funktionen -- BYT --Darkmode
 - bildspel?
 - alignments i sektionerna
-- darkmode

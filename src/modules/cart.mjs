@@ -238,6 +238,8 @@ export function initCart(products) {
 
   // Function for cartdialog updates & list
   function renderCart() {
+    const now = new Date();
+
     if (cart.length === 0) {
       cartEmptyTextEl.hidden = false;
       cartItemEl.innerHTML = '';
@@ -290,16 +292,15 @@ export function initCart(products) {
     // Discounts / sums / shipping / text in my cart
     const count = getCartCount();
 
-    const bulkDiscount = calcDiscount(cart);
-    const rawSubtotal = calcRawSubTotal(cart);
+    const bulkDiscount = calcDiscount(cart, now);
+    const rawSubtotal = calcRawSubTotal(cart, now);
     const subtotalAfterBulk = rawSubtotal - bulkDiscount;
 
-    // TEST: fake Monday 09:30
-    const fakeNow = new Date('2026-02-02T09:30:00'); // måndag
-    const mondayDiscount = calcMondayDiscount(subtotalAfterBulk, fakeNow);
-    // const mondayDiscount = calcMondayDiscount(subtotalAfterBulk, new Date());
-    const totalDiscount = bulkDiscount + mondayDiscount;
+    // //  ✅ TEST: force fake Monday 09:30
+    // const fakeNow = new Date('2026-02-02T09:30:00');
+    const mondayDiscount = calcMondayDiscount(subtotalAfterBulk, now);
 
+    const totalDiscount = bulkDiscount + mondayDiscount;
     const subtotalAfterDiscount = rawSubtotal - totalDiscount;
 
     const shipping = calcShipping(subtotalAfterDiscount, count);

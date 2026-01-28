@@ -3,6 +3,7 @@ import products from './modules/products.mjs';
 import { createStarsHTML, announceProductCount } from './helpers.mjs';
 import { scrollToTop } from './modules/scrollToTop.mjs';
 import { initCart } from './modules/cart.mjs';
+import { getUnitPrice } from './modules/pricingRules.mjs';
 
 scrollToTop();
 
@@ -11,6 +12,9 @@ scrollToTop();
 //----------------------------------------------------------------------------
 //fetching from /moduels/files
 const cartApi = initCart(products);
+// ✅ TEST: force Friday 15:30 to verify weekend surcharge logic
+// const now = new Date('2026-02-06T15:30:00');
+const now = new Date(); // live mode
 //------------------------------------------------------
 // DOM
 //------------------------------------------------------
@@ -265,9 +269,9 @@ function printProducts() {
         <div class="product-meta">
           <div class="product-row product-row--middle">
             <h3 class="product-name">${currentProduct.name}</h3>
-            <p class="product-price">${currentProduct.price} $</p>
+            <p class="product-price"> ${getUnitPrice(currentProduct.price, now).toFixed(2)} $</p>
           </div>
-  
+          
           <div class="product-row product-row--bottom">
             <div class="qty" aria-label="Quantity">
               <button type="button" class="qty__btn decrease" aria-label="Decrease ${currentProduct.name} quantity" data-id="${currentProduct.id}">
