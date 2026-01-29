@@ -364,6 +364,7 @@ button {
     padding: 0;
     place-items: center;
     color: $color-blue;
+    -webkit-text-fill-color: $color-blue;
     font-family: $font-family-base;
     width: 1.3rem;
   }
@@ -423,7 +424,10 @@ button {
 //------------------------------------------------------
 .cart-dialog {
   width: 100vw;
-  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  overscroll-behavior: contain;
+  touch-action: none;
   margin: 0;
   padding: 1rem;
   border: 0;
@@ -441,6 +445,8 @@ button {
   .cart-dialog-inner {
     width: 100%;
     height: 100%;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
     background-color: $color-light;
     color: $color-dark;
     display: flex;
