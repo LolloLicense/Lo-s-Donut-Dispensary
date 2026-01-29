@@ -490,8 +490,6 @@ button {
 
   .cart-header {
     display: flex;
-    background-color: var(--bg);
-    position: sticky;
     height: auto;
     justify-content: end;
   }
@@ -532,7 +530,7 @@ button {
 
     .cart-delete {
       background-color: transparent;
-      color: $color-blue;
+      color: var(--text);
       padding: 0;
     }
 
@@ -568,7 +566,7 @@ button {
       grid-template-columns: minmax(0, 1fr) 50px 80px 70px;
       align-items: center;
       gap: 1rem;
-      color: $color-blue;
+      color: var(--text);
     }
   }
 
@@ -578,7 +576,7 @@ button {
     padding-bottom: 2rem;
     .check-out-btn {
       background-color: $color-pink;
-      color: var(--text);
+      color: $color-light;
     }
   }
 
