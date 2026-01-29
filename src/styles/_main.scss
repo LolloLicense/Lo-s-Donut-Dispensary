@@ -361,12 +361,13 @@ button {
   justify-content: center;
   .qty__input {
     border: none;
-    padding: 0;
+    padding: 0.2rem;
     place-items: center;
     color: $color-blue;
     -webkit-text-fill-color: $color-blue;
     font-family: $font-family-base;
     width: 1.3rem;
+    background-color: transparent;
   }
   /* Chrome / Safari / Edge */
   .qty__input::-webkit-outer-spin-button,
@@ -382,6 +383,8 @@ button {
     border: none;
     background-color: transparent;
     line-height: 0;
+    color: $color-blue;
+    -webkit-text-fill-color: $color-blue;
     padding: 0.5rem;
   }
 }
@@ -506,18 +509,8 @@ button {
       display: grid;
       grid-template-columns: minmax(0, 1fr) 50px 80px 70px;
       align-items: center;
-      gap: 2rem;
+      gap: 1rem;
       color: $color-blue;
-    }
-
-    .cart-delete {
-      color: $color-blue;
-      background-color: transparent;
-      display: inline-flex;
-
-      svg {
-        display: block;
-      }
     }
   }
 
@@ -555,10 +548,11 @@ button {
       input,
       select,
       textarea {
-        padding: 0.3rem;
+        padding: 0.4rem;
         border: 2px solid $color-dark;
         border-radius: 5px;
         font-family: $font-family-small;
+        background-color: transparent;
       }
       p {
         font-family: $font-family-small;
@@ -586,12 +580,6 @@ button {
           background-color: transparent;
         }
       }
-      .checkbox-field {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        margin-bottom: 1rem;
-      }
       .billing-address {
         font-family: $font-family-small;
       }
@@ -603,9 +591,11 @@ button {
       }
       .checkbox-field {
         display: flex;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         align-items: center;
-        gap: 0.5rem 0.75rem; // rad/kolumn-gap
+        gap: 0.5rem 0.75rem;
+        margin-bottom: 1rem;
+        font-family: $font-family-small;
 
         input[type='checkbox'] {
           order: 1;
