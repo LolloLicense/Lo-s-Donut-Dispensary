@@ -219,7 +219,6 @@ button {
       }
       a {
         color: var(--accnet2);
-        text-decoration: none;
       }
       .hero-content-cta {
         padding-top: 1rem;
@@ -241,11 +240,11 @@ button {
     text-align: center;
 
     h2 {
-      color: var(--bg);
+      color: $color-light;
     }
     p {
       margin-top: 1rem;
-      color: var(--bg);
+      color: $color-light;
       max-width: 900px;
     }
     .deals-title {
@@ -255,7 +254,7 @@ button {
 
     li {
       padding-top: 1rem;
-      color: var(--bg);
+      color: $color-light;
       line-height: 1.1;
       font-size: 1rem;
     }
