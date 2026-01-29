@@ -218,7 +218,7 @@ button {
         margin: 0.75rem 0 0 0.75rem;
       }
       a {
-        color: var(--accnet2);
+        color: var(--accent2);
       }
       .hero-content-cta {
         padding-top: 1rem;
@@ -703,7 +703,7 @@ button {
       .field-error {
         margin-top: 0;
         font-size: 1rem;
-        color: var(--accnet2);
+        color: var(--accent2);
       }
 
       .field.has-error input,
@@ -724,7 +724,7 @@ button {
         justify-content: end;
         gap: 1rem;
         .place-order-btn {
-          background-color: var(--accnet2);
+          background-color: var(--accent2);
         }
         .place-order-btn.is-disabled {
           opacity: 0.5;
@@ -782,7 +782,7 @@ button {
       margin-block: 2rem;
       font-family: $font-family-titles;
       font-size: $fs-h1;
-      color: var(--accnet2);
+      color: var(--accent2);
     }
   }
   .payment-radio.is-disabled {

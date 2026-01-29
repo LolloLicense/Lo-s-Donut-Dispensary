@@ -20,17 +20,17 @@ $color-dark: #281010;
   --text3: var(--color-green);
   --text2: var(--color-light);
   --accent: var(--color-blue);
-  --accnet2: var(--color-pink);
+  --accent2: var(--color-pink);
 }
 
 .theme-dark {
   --bg: var(--color-dark);
   --bg2: var(--color-light);
   --text: var(--color-light);
-  --accent: var(--color-light);
   --text2: var(--color-blue);
   --text3: var(--color-light);
-  --accnet2: var(--color-light);
+  --accent: var(--color-light);
+  --accent2: var(--color-light);
 }
 
 // Typography

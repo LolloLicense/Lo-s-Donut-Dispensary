@@ -313,7 +313,7 @@ export function initProductsUi({ products, cartApi, now }) {
     // SR-only for quantity of showed products
     announceProductCount({
       resultEl: resultStatus,
-      listLength: filteredProducts.length,
+      count: filteredProducts.length,
       context: statusContext,
       sortLabel: sortLabel.textContent.trim(),
     });
