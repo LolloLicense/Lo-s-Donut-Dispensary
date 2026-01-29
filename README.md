@@ -1,19 +1,54 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/FFO6Kf7w)
 
-# Inlämningsuppgift 1 i JavaScript intro
+# Hej & välkommen till Lo's Donut Dispensary :doughnut:
 
-Se kurswebben för specifikation och kravlista.
+Mitt första projekt i min JavaScript-kurs : en liten onepage webshop där du kan beställa donuts och får dem levererade till din dörr. Produktlista med Produktnamn, pris, filtreringsbart produktfält, sortering av olika slag och raiting. En fungernade varukorg, specialregeler gällande rabatter/påslag och limits. 
+![Desktop view - header & hero](/screenshots/desktop-hero.png)
+![Desktop view - header & hero](/screenshots/desktop-products.png)
 
-> [!CAUTION] Deadlinen på denna uppgift är en s.k. "hård deadline". Efter deadline går det inte att pusha till repot.
+## Planering
+- Desing, bildregigering i figma
+- Ikoner Heroicons & Iconify
+- Flödeschema i Figjam
+- Logotyp Adobe Illustrator
+- Pseudokod i VSC (löpande)
+![Figjam flödeschema](/screenshots/figjam-flow.png)
 
-## Att göra i repot
+##  Funktioner :calling:
+- Bläddra bland minst 10 produkter(namn, pris, rating, kategori)
+- Filtrera på 3 kategorier
+- Sortera på namn, pris, rating och kategori
+- Öka/minska antal per produkt både i produktlistan och varukorgen
+- Lägg till i varukorg och se totalsumman uppdateras med de korrekta rabatterna
+- Checka ut via tidsfrist bestämt formulär (validering + tydliga felmeddelanden) 
+- Få en orderbekräftelse-dialog med ETA
+- Växla mellan dark och light mode
+- Scroll to top button
 
-- [ ] Öppna filen `vite.config.js` och byt ut `base`-värdet mot ditt repos adress.
-- [ ] Gå in på Settings-fliken i ditt repo och aktivera GitHub Pages. Välj "GitHub Actions" som alternativ.
-- [ ] Se till att adressen till din GitHub Pages finns på repots startsida (via kugghjulet).
+![Cart view](/screenshots/mobile-cart.png) ![Checkoutform](/screenshots/mobile-checkoutform.png)
 
-Om "Pages"-actionet misslyckas första gången så borde det gå igenom efter att du gör en ny push. Alternativt kan du gå in på "Actions"-fliken och välja "Re-run failed jobs" efter att du har aktiverat GitHub Pages.
 
-Om din CSS/bilder inte syns så har du förmodligen inte ändrat/skrivit fel adress i `vite.config.js`-filen.
+## Tillgänglighet 
+- Allt går att använda med hjälp av tangentbordsnavigering
+- Form-fel markeras tydligt med både statusmeddelanden där det behövs samt focus på input
+- Dialoger har tydliga knappar och fokusflöde (close/reset)
+- Korrekta kontraster i färgpalett kollats med https://www.aremycolorsaccessible.com/ 
+![Lighthouse analys](/screenshots/lighthouse.png)
+![HTML validation analys](/screenshots/validation-html.png)
+![CSS validation analys](/screenshots/validation-css.png)
 
-GitHub Pages-cachen är också ganska "aggressiv"/beständig. Öppna "DevTools" i webbläsaren, klicka på "Network"-fliken och klicka sedan i "Disable cache". Håll DevTools uppe och ladda om sidan, så borde det släppa.
+## Stack :dollar:
+- HTML
+- SCSS (Sass)
+- Vanilla JavaScript (ES Modules)
+- Vite
+
+## Dependencies :smoking:
+- npm run dev
+- npx prettier . --write
+
+![Order confirm view](/screenshots/mobile-orderconfirm.png)
+
+## Utmaningar 
+
+## Lärdommar 
+
