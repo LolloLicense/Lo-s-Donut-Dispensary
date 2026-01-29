@@ -1,12 +1,8 @@
 import { initValidation } from './validation.mjs';
-import {
-  calcRawSubTotal,
-  calcMondayDiscount,
-  calcSubTotal,
-  calcShipping,
-  calcLineTotal,
-  calcDiscount,
-} from './pricingRules.mjs';
+import { wiggleCart } from './uiHelpers.mjs';
+import { startEtaCount } from './timers.mjs';
+
+import { calcRawSubTotal, calcMondayDiscount, calcShipping, calcLineTotal, calcDiscount } from './pricingRules.mjs';
 //------------------------------------------------------
 // Dialog & Cart
 //------------------------------------------------------
@@ -37,6 +33,9 @@ export function initCart(products) {
   const invoiceIdEl = document.querySelector('#invoiceId');
   // Limit for invocie option
   const INVOICE_LIMIT = 80;
+  //Guards
+  if (!cartDialog || !cartBtn || !closeCartBtn) return;
+  if (!checkoutBtn || !checkoutSection || !checkoutForm) return;
   //Radio input for invoice elements
   const invoiceRadio = checkoutForm.querySelector('input[name="payment"][value="invoice"]');
   const cardRadio = checkoutForm.querySelector('input[name="payment"][value="card"]');
@@ -48,16 +47,8 @@ export function initCart(products) {
   const invoiceFields = document.querySelector('#invoiceFields');
   // Order confirm dialog
   const orderDialog = document.querySelector('#orderConfirmDialog');
-  const orderItemsEl = document.querySelector('#orderItems');
   const orderEtaEl = document.querySelector('#orderConfirmEta');
   const orderCloseBtn = document.querySelector('#orderConfirmClose');
-  const orderTotalEl = document.querySelector('#orderConfirmTotal');
-
-  //------------------------------------------------------
-  // Guards
-  //------------------------------------------------------
-  if (!cartDialog || !cartBtn || !closeCartBtn) return;
-  if (!checkoutBtn || !checkoutSection || !checkoutForm) return;
 
   // cartstate
   let cart = [];
@@ -147,19 +138,6 @@ export function initCart(products) {
   orderCloseBtn?.addEventListener('click', () => {
     orderDialog.close();
   });
-
-  //------------------------------------------------------
-  // Cart wiggle
-  //------------------------------------------------------
-
-  function wiggleCart() {
-    const carts = document.querySelectorAll('.cart-btn');
-    carts.forEach(btn => {
-      btn.classList.remove('is-wiggling');
-      void btn.offsetWidth;
-      btn.classList.add('is-wiggling');
-    });
-  }
 
   //------------------------------------------------------
   // Functions for Invoice select
@@ -372,31 +350,52 @@ export function initCart(products) {
   // Confirm order dialog
   //------------------------------------------------------
 
+  orderCloseBtn?.addEventListener('click', () => {
+    orderDialog.close(); // triggar 'close'-eventet
+  });
+
+  orderDialog?.addEventListener('close', () => {
+    resetOrderFlow();
+  });
+
+  //reseting the orderflow when closing orderConfirm dialog
+  function resetOrderFlow() {
+    //1 stopping timer
+    if (etaTimerId !== null) {
+      clearInterval(etaTimerId);
+      etaTimerId = null;
+
+      // emptying the cart updating the rendering of it
+      cart = [];
+      renderCart();
+
+      // reseting the form & hides checkoutform
+      checkoutForm.reset();
+      checkoutSection.hidden = true;
+      checkoutBtn.setAttribute('aria-expanded', 'false');
+
+      //resets paymendField
+      updatePaymentFields();
+      // closing cart dialog so you return to landingpage
+      if (cartDialog.open) cartDialog.close();
+
+      // lets focus be on cartbutton
+      cartBtn.focus();
+    }
+  }
+
+  // rester timer to null
   let etaTimerId = null;
 
-  // function for the countdown i order confirm dialog
-  function startEtaCount(seconds = 20 * 60) {
-    if (!orderEtaEl) return;
-
-    clearInterval(etaTimerId);
-
-    etaTimerId = setInterval(() => {
-      // Math of minuites & seconds
-      const min = String(Math.floor(seconds / 60)).padStart(2, '0');
-      const sec = String(seconds % 60).padStart(2, '0');
-      // visulas of the countdown
-      orderEtaEl.textContent = `${min}:${sec}`;
-
-      seconds -= 1;
-      if (seconds < 0) {
-        clearInterval(etaTimerId);
-      }
-    }, 1000);
-  }
   //function to display the confirmation dialog and render all content that showed
   function showOrderConfirm() {
-    if (!orderDialog) return;
-    startEtaCount();
+    if (!orderDialog || !orderEtaEl) return;
+
+    if (cartDialog.open) cartDialog.close();
+
+    if (etaTimerId !== 0) clearInterval(etaTimerId);
+    etaTimerId = startEtaCount(orderEtaEl, 20 * 60);
+
     orderDialog.showModal();
   }
 
