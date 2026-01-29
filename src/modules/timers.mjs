@@ -24,3 +24,43 @@ export function startEtaCount(orderEtaEl, seconds = 20 * 60) {
   }, 1000);
   return timerId;
 }
+
+//function for slow customerapplication in FORM
+export function startCheckoutTimer({ durationSec = 15 * 60, timerEl, timeEl, msgEl, onTimeout }) {
+  let remaining = durationSec;
+
+  // countdown
+  function format(s) {
+    const m = String(Math.floor(s / 60)).padStart(2, '0');
+    const sec = String(s % 60).padStart(2, '0');
+    return `${m}:${sec}`;
+  }
+
+  // init
+  if (msgEl) msgEl.hidden = true;
+  if (timeEl) timeEl.textContent = format(remaining);
+
+  const id = setInterval(() => {
+    remaining -= 1;
+
+    if (timeEl) timeEl.textContent = format(Math.max(remaining, 0));
+
+    // gentle reminder that - your slow only 5min left
+    if (remaining === 5 * 60 && timerEl) {
+      if (timerEl) timerEl.classList.add('is-warning');
+      if (msgEl) {
+        msgEl.hidden = false;
+        msgEl.textContent = 'Too slow — your order was cleared. Please try again.';
+      }
+    }
+
+    // GAME OVER - TO SLOW
+    if (remaining <= 0) {
+      clearInterval(id);
+      if (msgEl) msgEl.hidden = false;
+      if (onTimeout) onTimeout();
+    }
+  }, 1000);
+
+  return id;
+}

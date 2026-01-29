@@ -51,3 +51,18 @@ export function initScrollToTop(selector = '.arrow-btn') {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 }
+
+//------------------------------------------------------
+// Theme toggle
+//------------------------------------------------------
+export function initThemeToggle(selector = '.theme-toggle') {
+  const btn = document.querySelector(selector);
+  if (!btn) return;
+
+  btn.addEventListener('click', () => {
+    const isPressed = btn.getAttribute('aria-pressed') === 'true';
+    btn.setAttribute('aria-pressed', String(!isPressed));
+
+    document.documentElement.classList.toggle('theme-dark', !isPressed);
+  });
+}

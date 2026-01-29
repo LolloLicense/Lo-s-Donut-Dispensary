@@ -30,32 +30,34 @@
     <header class="site-header">
       <section class="site-header-inner">
         <a class="skip-link" href="#product-section">Skip to main content</a>
-        <!-- Searchbar -->
-        <div class="search-bar">
-          <button class="search-icon" type="submit" aria-label="Search">
-            <svg
-              aria-hidden="true"
-              focusable="false"
-              width="30"
-              height="30"
-              viewBox="0 0 38 38"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M36.5 36.5L24.8333 24.8333M28.7222 15.1111C28.7222 16.8985 28.3702 18.6685 27.6861 20.3199C27.0021 21.9712 25.9995 23.4717 24.7356 24.7356C23.4717 25.9995 21.9712 27.0021 20.3199 27.6861C18.6685 28.3702 16.8985 28.7222 15.1111 28.7222C13.3237 28.7222 11.5537 28.3702 9.90236 27.6861C8.25099 27.0021 6.75051 25.9995 5.4866 24.7356C4.22269 23.4717 3.22011 21.9712 2.53608 20.3199C1.85206 18.6685 1.5 16.8985 1.5 15.1111C1.5 11.5012 2.93402 8.03918 5.4866 5.4866C8.03918 2.93402 11.5012 1.5 15.1111 1.5C18.721 1.5 22.183 2.93402 24.7356 5.4866C27.2882 8.03918 28.7222 11.5012 28.7222 15.1111Z"
-                stroke="#D40A6F"
-                stroke-width="3"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </button>
-          <form action="#" role="search" class="search">
-            <label for="site-search" class="sr-only">Search the site</label>
-            <input id="site-search" type="search" name="q" placeholder="Search.." />
-          </form>
-        </div>
+        <!-- Theme toggle -->
+        <button type="button" class="theme-toggle" aria-label="Toggle dark/light mode" aria-pressed="false">
+          <span class="theme-toggle-track" aria-hidden="true">
+            <span class="theme-toggle-thumb"></span>
+            <span class="theme-icon theme-icon-sun">
+              <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M15 1V2.55556M15 27.4444V29M29 15H27.4444M2.55556 15H1M24.8996 24.8996L23.7998 23.7998M6.20022 6.20022L5.10044 5.10044M24.8996 5.10044L23.7998 6.20022M6.20022 23.7998L5.10044 24.8996M21.2222 15C21.2222 16.6502 20.5667 18.2329 19.3998 19.3998C18.2329 20.5667 16.6502 21.2222 15 21.2222C13.3498 21.2222 11.7671 20.5667 10.6002 19.3998C9.43333 18.2329 8.77778 16.6502 8.77778 15C8.77778 13.3498 9.43333 11.7671 10.6002 10.6002C11.7671 9.43333 13.3498 8.77778 15 8.77778C16.6502 8.77778 18.2329 9.43333 19.3998 10.6002C20.5667 11.7671 21.2222 13.3498 21.2222 15Z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <span class="theme-icon theme-icon-moon">
+              <svg width="25" height="30" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M26 17.8665C23.6412 18.8147 21.0556 19.049 18.5646 18.5403C16.0736 18.0316 13.7872 16.8023 11.9894 15.0052C10.1916 13.2081 8.96188 10.9225 8.45298 8.43255C7.94407 5.94255 8.17847 3.35795 9.12704 1.00003C6.33367 2.12475 4.01869 4.18574 2.57893 6.8297C1.13917 9.47365 0.664313 12.5359 1.23576 15.4915C1.80721 18.4471 3.38937 21.1119 5.71101 23.0292C8.03266 24.9465 10.9492 25.9968 13.9606 26C16.5503 26.0001 19.0807 25.2256 21.2263 23.7761C23.3718 22.3265 25.0344 20.2684 26 17.8665Z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+          </span>
+        </button>
       </section>
     </header>
 
@@ -205,7 +207,7 @@
               >
                 <path
                   d="M5.875 19H1.5M5.875 19C5.875 20.1603 6.33594 21.2731 7.15641 22.0936C7.97688 22.9141 9.08968 23.375 10.25 23.375C11.4103 23.375 12.5231 22.9141 13.3436 22.0936C14.1641 21.2731 14.625 20.1603 14.625 19M5.875 19C5.875 17.8397 6.33594 16.7269 7.15641 15.9064C7.97688 15.0859 9.08968 14.625 10.25 14.625C11.4103 14.625 12.5231 15.0859 13.3436 15.9064C14.1641 16.7269 14.625 17.8397 14.625 19M14.625 19L36.5 19M32.125 32.125C32.125 30.9647 31.6641 29.8519 30.8436 29.0314C30.0231 28.2109 28.9103 27.75 27.75 27.75C26.5897 27.75 25.4769 28.2109 24.6564 29.0314C23.8359 29.8519 23.375 30.9647 23.375 32.125M32.125 32.125C32.125 33.2853 31.6641 34.3981 30.8436 35.2186C30.0231 36.0391 28.9103 36.5 27.75 36.5C26.5897 36.5 25.4769 36.0391 24.6564 35.2186C23.8359 34.3981 23.375 33.2853 23.375 32.125M32.125 32.125H36.5M23.375 32.125L1.5 32.125M32.125 5.875C32.125 4.71468 31.6641 3.60188 30.8436 2.78141C30.0231 1.96094 28.9103 1.5 27.75 1.5C26.5897 1.5 25.4769 1.96094 24.6564 2.78141C23.8359 3.60188 23.375 4.71468 23.375 5.875M32.125 5.875C32.125 7.03532 31.6641 8.14812 30.8436 8.96859C30.0231 9.78906 28.9103 10.25 27.75 10.25C26.5897 10.25 25.4769 9.78906 24.6564 8.96859C23.8359 8.14812 23.375 7.03532 23.375 5.875M32.125 5.875L36.5 5.875M23.375 5.875L1.5 5.875"
-                  stroke="#0b69fe"
+                  stroke="currentColor"
                   stroke-width="3"
                   stroke-linecap="round"
                   stroke-linejoin="round"
@@ -312,6 +314,10 @@
 
           <section id="checkoutSection" class="checkout-section" hidden>
             <h3 id="checkoutTitle">Checkout</h3>
+            <p id="checkoutTimer" class="checkout-timer" role="status" aria-live="polite" aria-atomic="true">
+              Time left: <strong id="checkoutTimeLeft">15:00</strong>
+            </p>
+            <p id="checkoutTimerMsg" class="field-error checkout-timer-msg" role="alert" hidden></p>
             <!-- customer information -->
             <form id="checkoutForm" class="checkout-form" action="#">
               <fieldset>

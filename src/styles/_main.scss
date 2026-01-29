@@ -3,6 +3,7 @@
 // Global styles
 body {
   font-family: $font-family-base;
+  background: var(--bg);
 }
 
 h1,
@@ -27,8 +28,8 @@ button {
   font-family: $font-family-base;
   border-radius: 10px;
   padding: 0.5rem 1rem;
-  background-color: $color-blue;
-  color: $color-light;
+  background-color: var(--text);
+  color: var(--text2);
 }
 .skip-link {
   position: absolute;
@@ -68,27 +69,71 @@ button {
 //------------------------------------------------------
 .site-header {
   margin: 1rem 3rem;
-  height: 3rem;
+  height: 2rem;
   .site-header-inner {
     display: flex;
     justify-content: center;
     align-items: center;
-    button {
-      background-color: transparent;
-      border: none;
+
+    .theme-toggle {
+      --track-w: 5.7rem;
+      --track-h: 2.8rem;
+      --thumb: 2rem;
+      --pad: 0.47rem;
+
+      background: transparent;
       padding: 0;
-    }
-  }
-  .search-bar {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 1rem;
-    .search input {
-      border-radius: 20px;
-      border: 2px solid $color-pink;
-      font-family: $font-family-small;
-      padding: 0.5rem 1rem;
+      border: 0;
+      cursor: pointer;
+
+      .theme-toggle-track {
+        position: relative;
+        display: inline-block;
+        align-content: center;
+        width: var(--track-w);
+        height: var(--track-h);
+        border-radius: 30px;
+        background: rgba($color-pink, 0.1);
+        border: 2px solid rgba($color-pink, 0.2);
+      }
+      .theme-toggle-thumb {
+        position: absolute;
+        top: 47%;
+        left: var(--pad);
+        width: var(--thumb);
+        height: var(--thumb);
+        border-radius: 50%;
+        transform: translateY(-50%);
+        background: #ffffff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+        transition: transform 180ms ease;
+      }
+      .theme-icon {
+        position: absolute;
+        color: $color-pink;
+        top: 50%;
+        transform: translateY(-50%);
+        opacity: 0.9;
+      }
+      .theme-icon-sun {
+        left: 0.5rem;
+      }
+      .theme-icon-moon {
+        right: 0.5rem;
+      }
+      &[aria-pressed='true'] .theme-toggle-track {
+        background: rgba($color-blue, 0.5);
+        border-color: rgba($color-blue, 0.85);
+      }
+
+      &[aria-pressed='true'] .theme-toggle-thumb {
+        transform: translate(calc(var(--track-w) - var(--thumb) - (var(--pad) * 2)), -50%);
+      }
+
+      &:focus-visible .theme-toggle-track {
+        outline: 3px solid rgba(11, 105, 254, 0.5);
+        outline-offset: 3px;
+      }
     }
   }
 
@@ -106,7 +151,7 @@ button {
   z-index: 9999;
 
   .quick-actions-nav {
-    background-color: rgba($color-light, 0.9);
+    background-color: var(--bg);
     border-radius: 0 20px 20px 0;
   }
 
@@ -120,7 +165,7 @@ button {
 
   .aside-ul button {
     background-color: transparent;
-    color: $color-blue;
+    color: var(--text);
     padding: 0;
   }
   /* Badge på cart */
@@ -166,15 +211,15 @@ button {
         font-family: $font-family-titles;
         font-size: $fs-h1;
         line-height: 1.4;
-        color: $color-blue;
+        color: var(--text);
         margin: 0 0 0 0.75rem;
       }
       p {
-        color: $color-blue;
+        color: var(--text);
         margin: 0.75rem 0 0 0.75rem;
       }
       a {
-        color: $color-dark;
+        color: var(--accnet2);
         text-decoration: none;
       }
       .hero-content-cta {
@@ -197,11 +242,11 @@ button {
     text-align: center;
 
     h2 {
-      color: $color-light;
+      color: var(--bg);
     }
     p {
       margin-top: 1rem;
-      color: $color-light;
+      color: var(--bg);
       max-width: 900px;
     }
     .deals-title {
@@ -211,7 +256,7 @@ button {
 
     li {
       padding-top: 1rem;
-      color: $color-light;
+      color: var(--bg);
       line-height: 1.1;
       font-size: 1rem;
     }
@@ -243,7 +288,7 @@ button {
   justify-content: start;
   align-items: center;
   gap: 0.5rem;
-  color: $color-blue;
+  color: var(--text);
   font-family: $font-family-small;
   font-weight: 500;
   text-transform: uppercase;
@@ -271,6 +316,7 @@ button {
     background-color: transparent;
     border: none;
     padding: 0 0 0 0.5rem;
+    color: var(--text);
   }
 }
 //------------------------------------------------------
@@ -284,10 +330,11 @@ button {
   min-height: 800px;
 
   h3 {
-    color: $color-blue;
+    color: var(--text);
   }
   .product-price {
-    color: $color-pink;
+    color: var(--accent);
+    line-height: 0.9;
   }
 
   img {
@@ -300,7 +347,7 @@ button {
   .product-categories {
     font-family: $font-family-small;
     font-weight: 300;
-    color: $color-blue;
+    color: var(--text);
   }
   // Rating stars
   .star {
@@ -353,7 +400,7 @@ button {
 }
 //Quantity
 .qty {
-  border: 2px solid $color-blue;
+  border: 2px solid var(--text);
   border-radius: 5px;
   padding: 0rem;
   display: inline-flex;
@@ -363,8 +410,8 @@ button {
     border: none;
     padding: 0.2rem;
     place-items: center;
-    color: $color-blue;
-    -webkit-text-fill-color: $color-blue;
+    color: var(--text);
+    -webkit-text-fill-color: var(--text);
     font-family: $font-family-base;
     width: 1.3rem;
     background-color: transparent;
@@ -383,8 +430,8 @@ button {
     border: none;
     background-color: transparent;
     line-height: 0;
-    color: $color-blue;
-    -webkit-text-fill-color: $color-blue;
+    color: var(--text);
+    -webkit-text-fill-color: var(--text);
     padding: 0.5rem;
   }
 }
@@ -417,7 +464,7 @@ button {
       margin-block: 1rem;
     }
     .birthday-menu {
-      background-color: $color-green;
+      background-color: var(--text3);
     }
   }
 }
@@ -537,6 +584,19 @@ button {
       font-family: $font-family-titles;
       color: $color-pink;
     }
+    .checkout-timer {
+      text-align: center;
+      margin-top: 1rem;
+    }
+    .checkout-timer-msg {
+      font-family: $font-family-small;
+      font-size: 1rem;
+      margin-top: 1rem;
+      border: 2px solid $color-dark;
+      border-radius: 5px;
+      padding: 1rem;
+    }
+
     .checkout-form {
       margin-top: 2rem;
       display: grid;
@@ -737,7 +797,7 @@ button {
   .site-footer-inner {
     display: grid;
     padding: 3rem;
-    background-color: rgba($color-light, 0.6);
+    background-color: rgba($color-light, 0.8);
   }
   .site-footer-address {
     line-height: 1.3;

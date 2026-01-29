@@ -1,6 +1,6 @@
 import { initValidation } from './validation.mjs';
 import { wiggleCart } from './uiHelpers.mjs';
-import { startEtaCount } from './timers.mjs';
+import { startEtaCount, startCheckoutTimer } from './timers.mjs';
 
 import { calcRawSubTotal, calcMondayDiscount, calcShipping, calcLineTotal, calcDiscount } from './pricingRules.mjs';
 //------------------------------------------------------
@@ -23,6 +23,10 @@ export function initCart(products) {
   const cartStatusEl = document.querySelector('#cartStatus');
 
   // Form stuff
+  // countdown checkout
+  const checkoutTimerEl = document.querySelector('#checkoutTimer');
+  const checkoutTimeLeft = document.querySelector('#checkoutTimeLeft');
+  const checkoutTimerMsgEl = document.querySelector('#checkoutTimerMsg');
   const checkoutBtn = document.querySelector('#checkoutBtn');
   const checkoutSection = document.querySelector('#checkoutSection');
 
@@ -52,6 +56,9 @@ export function initCart(products) {
 
   // cartstate
   let cart = [];
+  // rester timers to null
+  let etaTimerId = null;
+  let checkoutTimerId = null;
 
   //------------------------------------------------------
   // Event for Dialog & Cart
@@ -97,11 +104,29 @@ export function initCart(products) {
   //------------------------------------------------------
   // Event for FORM
   //------------------------------------------------------
-
   // Event for checkout form expanding
   checkoutBtn.addEventListener('click', () => {
     checkoutSection.hidden = false;
     checkoutBtn.setAttribute('aria-expanded', 'true');
+
+    // show timer UI and reset warning/message
+    if (checkoutTimerEl) checkoutTimerEl.hidden = false;
+    if (checkoutTimerMsgEl) checkoutTimerMsgEl.hidden = true;
+    if (checkoutTimerEl) checkoutTimerEl.classList.remove('is-warning');
+
+    if (checkoutTimerId) clearInterval(checkoutTimerId);
+    checkoutTimerId = startCheckoutTimer({
+      durationSec: 15 * 60,
+      timerEl: checkoutTimerEl,
+      timeEl: checkoutTimeLeft,
+      msgEl: checkoutTimerMsgEl,
+      onTimeout: () => {
+        checkoutForm.reset();
+        checkoutSection.hidden = true;
+        checkoutBtn.setAttribute('aria-expanded', 'false');
+        checkoutBtn.focus();
+      },
+    });
     updatePaymentFields();
     checkoutSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
@@ -384,16 +409,13 @@ export function initCart(products) {
     }
   }
 
-  // rester timer to null
-  let etaTimerId = null;
-
   //function to display the confirmation dialog and render all content that showed
   function showOrderConfirm() {
     if (!orderDialog || !orderEtaEl) return;
 
     if (cartDialog.open) cartDialog.close();
 
-    if (etaTimerId !== 0) clearInterval(etaTimerId);
+    if (etaTimerId) clearInterval(etaTimerId);
     etaTimerId = startEtaCount(orderEtaEl, 20 * 60);
 
     orderDialog.showModal();

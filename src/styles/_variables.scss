@@ -7,6 +7,29 @@ $color-pink: #d40a6f;
 $color-green: #12806a;
 $color-dark: #261c1c;
 
+:root {
+  --color-blue: #{$color-blue};
+  --color-light: #{$color-light};
+  --color-pink: #{$color-pink};
+  --color-green: #{$color-green};
+  --color-dark: #{$color-dark};
+
+  --bg: var(--color-light);
+  --text: var(--color-blue);
+  --text3: var(--color-green);
+  --text2: var(--color-light);
+  --accent: var(--color-blue);
+  --accnet2: var(--color-pink);
+}
+
+.theme-dark {
+  --bg: var(--color-dark);
+  --text: var(--color-light);
+  --accent: var(--color-light);
+  --text2: var(--color-blue);
+  --text3: var(--color-light);
+}
+
 // Typography
 
 $font-family-titles: 'Cherry Bomb One', system-ui;
