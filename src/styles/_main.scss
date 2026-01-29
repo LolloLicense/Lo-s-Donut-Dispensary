@@ -478,6 +478,12 @@ button {
       margin-block: 2rem;
     }
 
+    .cart-delete {
+      background-color: transparent;
+      color: $color-blue;
+      padding: 0;
+    }
+
     .cart-summary {
       margin-block: 2rem;
       display: grid;
@@ -553,10 +559,11 @@ button {
         border-radius: 5px;
         font-family: $font-family-small;
         background-color: transparent;
+        font-size: 1rem;
       }
 
       select {
-        font-size: 16px;
+        font-size: 1rem;
         line-height: 1;
         padding: 0.4rem;
         min-height: 30px;

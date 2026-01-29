@@ -291,6 +291,7 @@ function printProducts() {
                   step="1"
                   value="0"
                   disabled
+                  readonly
                   inputmode="numeric"/>
               </label>
               <button type="button" class="qty__btn increase" aria-label="Increase ${currentProduct.name} quantity" data-id="${currentProduct.id}">
