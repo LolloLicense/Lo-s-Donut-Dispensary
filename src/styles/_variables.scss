@@ -15,6 +15,7 @@ $color-dark: #261c1c;
   --color-dark: #{$color-dark};
 
   --bg: var(--color-light);
+  --bg2: var(--color-dark);
   --text: var(--color-blue);
   --text3: var(--color-green);
   --text2: var(--color-light);
@@ -24,10 +25,12 @@ $color-dark: #261c1c;
 
 .theme-dark {
   --bg: var(--color-dark);
+  --bg2: var(--color-light);
   --text: var(--color-light);
   --accent: var(--color-light);
   --text2: var(--color-blue);
   --text3: var(--color-light);
+  --accnet2: var(--color-light);
 }
 
 // Typography
