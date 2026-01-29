@@ -688,8 +688,8 @@ button {
 
         .field-error {
           order: 3;
-          flex-basis: 100%; // gör att den hamnar på egen rad under
-          margin: 0.25rem 0 0 0; // liten spacing uppåt
+          flex-basis: 100%;
+          margin: 0.25rem 0 0 0;
         }
       }
 
@@ -703,7 +703,7 @@ button {
       .field-error {
         margin-top: 0;
         font-size: 1rem;
-        color: $color-pink;
+        color: var(--accnet2);
       }
 
       .field.has-error input,
@@ -752,12 +752,12 @@ button {
   inset: 0;
   max-width: none;
   max-height: none;
+  background-color: var(--bg);
 
   .order-confirm-inner {
     width: 100%;
     height: 100%;
-    background-color: $color-light;
-    color: $color-dark;
+    color: var(--bg2);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -769,7 +769,7 @@ button {
       gap: 3rem;
     }
     h2 {
-      color: $color-green;
+      color: var(--text3);
       font-family: $font-family-titles;
     }
     p {
@@ -782,7 +782,7 @@ button {
       margin-block: 2rem;
       font-family: $font-family-titles;
       font-size: $fs-h1;
-      color: $color-pink;
+      color: var(--accnet2);
     }
   }
   .payment-radio.is-disabled {

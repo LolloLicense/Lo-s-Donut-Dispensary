@@ -249,7 +249,6 @@ export function initProductsUi({ products, cartApi, now }) {
             <div class="product-rating">
               ${starsHTML}
             </div>
-            <span class="sr-only" aria-label="Rating ${currentProduct.rating} out of 5" ></span>
             <p class="product-categories">${currentProduct.category}</p>
         </div>
   
@@ -267,7 +266,6 @@ export function initProductsUi({ products, cartApi, now }) {
               </svg>
               </button>
               <label class="qty__label" for="${qtyId}">
-                <span class="sr-only">Quantity for ${currentProduct.name}</span>
                   <input
                   class="qty__input"
                   type="number"
@@ -278,6 +276,7 @@ export function initProductsUi({ products, cartApi, now }) {
                   step="1"
                   value="0"
                   readonly
+                  aria-label="Quantity for ${currentProduct.name}"
                   inputmode="numeric"/>
               </label>
               <button type="button" class="qty__btn increase" aria-label="Increase ${currentProduct.name} quantity" data-id="${currentProduct.id}">

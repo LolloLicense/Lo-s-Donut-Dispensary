@@ -44,11 +44,10 @@ function setFieldState(inputEl, isValid, hint = '') {
   //if all is correctly typed hide errortext and restets textcontent
   if (isValid) {
     errEl.hidden = true;
-    errEl.textContent = '';
     return;
   }
   // if not correctly typed field get errortext
-  const baseText = getBaseText(errEl);
+  const baseText = errEl.dataset.base || 'Invalid value';
   //and then show it
   errEl.hidden = false;
   // how errortext is written
