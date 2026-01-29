@@ -66,6 +66,6 @@
 
 * scroll to to knapp (funktion)
 
-- search funktionen -- BYT --Darkmode
+* search funktionen -- BYT --Darkmode
 - bildspel?
 - alignments i sektionerna

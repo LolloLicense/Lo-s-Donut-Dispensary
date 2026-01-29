@@ -402,12 +402,12 @@ button {
 }
 //Quantity
 .qty {
-  border: 2px solid var(--text);
-  border-radius: 5px;
+  border: none;
   padding: 0rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
   .qty__input {
     border: none;
     padding: 0.2rem;
@@ -434,7 +434,7 @@ button {
     line-height: 0;
     color: var(--text);
     -webkit-text-fill-color: var(--text);
-    padding: 0.5rem;
+    padding: 2rem;
   }
 }
 
@@ -833,7 +833,7 @@ button {
       }
     }
   }
-  h5 {
+  h3 {
     font-size: 2rem;
     color: $color-blue;
     font-family: $font-family-base;

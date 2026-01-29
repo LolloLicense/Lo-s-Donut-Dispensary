@@ -68,7 +68,7 @@ const products = [
   },
   {
     name: 'Cookie Dough',
-    price: 7,
+    price: 2,
     rating: 4,
     category: 'Full Monty',
     img: './assets/images/image-9.png',

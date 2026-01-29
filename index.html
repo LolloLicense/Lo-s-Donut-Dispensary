@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sv">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <!-- Fonts -->
@@ -14,10 +14,7 @@
       rel="stylesheet"
     />
     <!-- Icon -->
-    <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍩</text></svg>"
-    />
+    <link rel="icon" href="/public/assets/icons/logo-icon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
@@ -28,7 +25,7 @@
   <body>
     <!-- Header -->
     <header class="site-header">
-      <section class="site-header-inner">
+      <div class="site-header-inner">
         <a class="skip-link" href="#product-section">Skip to main content</a>
         <!-- Theme toggle -->
         <button type="button" class="theme-toggle" aria-label="Toggle dark/light mode" aria-pressed="false">
@@ -58,7 +55,7 @@
             </span>
           </span>
         </button>
-      </section>
+      </div>
     </header>
 
     <!-- Aside - Quick actions -->
@@ -148,7 +145,7 @@
       <div class="main-wrapper">
         <section class="hero-section">
           <div class="hero-section-inner">
-            <figure class="hero-logo" aria-hidden="true" focusable="false">
+            <figure class="hero-logo" aria-hidden="true">
               <img
                 src="/assets/icons/logo-icon.svg"
                 alt="logo image"
@@ -246,7 +243,7 @@
                 <button aria-label="birthday menu" class="birthday-menu">Birthday specials</button>
               </div>
             </div>
-            <figure aria-hidden="true" focusable="false">
+            <figure aria-hidden="true">
               <img
                 width="512"
                 height="348"
@@ -261,7 +258,7 @@
     </main>
 
     <!-- Cart view / dialog -->
-    <dialog role="dialog" id="cartDialog" class="cart-dialog" aria-labelledby="cartTitle">
+    <dialog id="cartDialog" class="cart-dialog" aria-labelledby="cartTitle">
       <header class="cart-header">
         <button class="close-cart-btn" aria-label="Close cart" type="button" autofocus>
           <svg
@@ -287,14 +284,14 @@
         <div class="cart-hero">
           <h2 id="cartTitle">Your Sugar Cart - Ready to Dispense</h2>
           <p>Confirm your dosage of donuts—10+ of one flavor unlocks a tasty discount.</p>
-          <figure class="hero-logo" aria-hidden="true" focusable="false">
+          <figure class="hero-logo" aria-hidden="true">
             <img src="/assets/icons/logo-icon.svg" alt="" />
           </figure>
         </div>
         <div class="cart-dialog-content">
           <p id="cartEmptyText" class="cart-empty-text">Oh no - no munch in this cart..Yet!</p>
           <ul id="cartItems" class="cart-items" aria-label="Cart items"></ul>
-          <div class="cart-summary" aria-label="Cart Summary">
+          <div class="cart-summary">
             <p><span class="summary-row">Subtotal</span> <strong id="cartSubtotal">$0</strong></p>
             <p id="discountRow"><span class="summary-row">Discount</span> <strong id="cartDiscount">$0.00</strong></p>
             <p><span class="summary-row">Shipping</span> <strong id="cartShipping">$0</strong></p>
@@ -355,7 +352,7 @@
                     id="street"
                     name="street"
                     type="text"
-                    autocomplete="street-address"
+                    autocomplete="address-line1"
                     required
                     placeholder="404 Cravings Road"
                   />
@@ -534,7 +531,7 @@
                         id="billingStreet"
                         name="billingStreet"
                         type="text"
-                        autocomplete="billing street-address"
+                        autocomplete="address-level1"
                         placeholder="404 Cravings Road"
                       />
                       <p class="field-error" id="err-billingStreet" hidden>Enter a billing street address.</p>
@@ -726,7 +723,7 @@
             <a href="#" class="email-link">info@donutsdiespensary.com</a>
           </div>
           <div class="footer-quicklinks">
-            <h5 class="footer-headings">Qicklinks</h5>
+            <h3 class="footer-headings">Qicklinks</h3>
             <ul class="footer-contact-list">
               <li><a href="#">Merch</a></li>
               <li><a href="#">Catering & Events</a></li>
@@ -735,7 +732,7 @@
             </ul>
           </div>
           <div class="footer-help-links">
-            <h5 class="footer-headings">Dispensary Desk</h5>
+            <h3 class="footer-headings">Dispensary Desk</h3>
             <ul class="footer-contact-list">
               <li><a href="#">Opening Hours</a></li>
               <li><a href="#">Delivery & Pickup</a></li>
