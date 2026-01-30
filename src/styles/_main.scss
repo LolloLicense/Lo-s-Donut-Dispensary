@@ -814,7 +814,7 @@ button {
   background-size: cover;
   .site-footer-inner {
     display: grid;
-    padding: 3rem 8rem 1rem 8rem;
+    padding: 3rem 4rem 1rem 4rem;
     background-color: rgba($color-light, 0.7);
   }
   .site-footer-address {
@@ -919,8 +919,12 @@ button {
     justify-content: center;
     padding: 0 8rem;
   }
+  .site-footer {
+    .site-footer-inner {
+      padding: 3rem 8rem 1rem 8rem;
+    }
+  }
 }
-
 @media screen and (min-width: 1200px) {
   .section-header {
     .filter-area {
