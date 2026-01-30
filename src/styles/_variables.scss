@@ -5,7 +5,7 @@ $color-blue: #0b69fe;
 $color-light: #fefefe;
 $color-pink: #d40a6f;
 $color-green: #12806a;
-$color-dark: #281010;
+$color-dark: #1e1e1e;
 
 :root {
   --color-blue: #{$color-blue};
@@ -14,6 +14,7 @@ $color-dark: #281010;
   --color-green: #{$color-green};
   --color-dark: #{$color-dark};
 
+  // LIGHT MODE COLORS
   --bg: var(--color-light);
   --bg2: var(--color-dark);
   --text: var(--color-blue);
@@ -21,16 +22,20 @@ $color-dark: #281010;
   --text2: var(--color-light);
   --accent: var(--color-blue);
   --accent2: var(--color-pink);
+  --accent3: var(--color-blue);
+  --placeholder: rgba(11, 105, 254, 0.55);
 }
-
+//DARK MODE COLORS
 .theme-dark {
   --bg: var(--color-dark);
   --bg2: var(--color-light);
   --text: var(--color-light);
-  --text2: var(--color-blue);
+  --text2: var(--color-dark);
   --text3: var(--color-light);
   --accent: var(--color-light);
   --accent2: var(--color-light);
+  --accent3: var(--color-dark);
+  --placeholder: rgba(254, 254, 254, 0.55);
 }
 
 // Typography

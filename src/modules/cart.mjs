@@ -352,9 +352,9 @@ export function initCart(products) {
     const hasFreeShipping = shipping === 0 && count >= 15;
 
     if (hasBulk && hasMonday && hasFreeShipping) {
-      discountRowLabel.textContent = 'BINGO! You unlocked ALL deals 🎉';
+      discountRowLabel.textContent = 'BINGO! You unlocked ALL deals';
     } else if (hasFreeShipping && (hasBulk || hasMonday)) {
-      discountRowLabel.textContent = 'Nice! Free shipping + extra discount ✨';
+      discountRowLabel.textContent = 'Nice! Free shipping + extra discount';
     } else if (hasFreeShipping) {
       discountRowLabel.textContent = 'Perk: 15+ donuts — Free shipping';
     } else if (hasMonday && hasBulk) {
