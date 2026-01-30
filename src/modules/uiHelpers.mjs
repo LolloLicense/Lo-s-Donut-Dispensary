@@ -66,3 +66,22 @@ export function initThemeToggle(selector = '.theme-toggle') {
     document.documentElement.classList.toggle('theme-dark', !isPressed);
   });
 }
+
+//------------------------------------------------------
+// Copyright Date
+//------------------------------------------------------
+export function getFullDate(selector = '#date', locale = 'sv-SE') {
+  const span = document.querySelector(selector);
+  if (!span) return;
+
+  const date = new Date();
+
+  //DD month YYYY
+  const formatted = new Intl.DateTimeFormat(locale, {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  }).format(date);
+
+  span.textContent = formatted;
+}

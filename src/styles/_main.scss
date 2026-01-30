@@ -119,7 +119,7 @@ button {
         height: var(--thumb);
       }
       .theme-icon-sun {
-        left: 0.69rem;
+        left: 0.75rem;
       }
       .theme-icon-moon {
         right: 0.5rem;
@@ -483,7 +483,7 @@ button {
   height: 100dvh;
   max-height: 100dvh;
   overscroll-behavior: contain;
-  touch-action: none;
+  touch-action: pan-y;
   margin: 0;
   padding: 0.5rem;
   border: 0;
@@ -491,16 +491,21 @@ button {
   max-width: none;
   max-height: none;
   background-color: var(--bg);
+  overflow: auto;
 
   .cart-header {
     display: flex;
-    height: auto;
+    margin-inline: 1rem;
     justify-content: end;
+    background: transparent;
+    position: sticky;
+    top: 0;
+    z-index: 2;
   }
   .cart-dialog-inner {
     width: 100%;
     height: 100%;
-    overflow: auto;
+    overflow: visible;
     color: var(--bg2);
     display: flex;
     flex-direction: column;
@@ -626,6 +631,7 @@ button {
         font-family: $font-family-small;
         background-color: transparent;
         font-size: 1rem;
+        color: (var(--text));
       }
       input::placeholder,
       textarea::placeholder {
@@ -863,6 +869,14 @@ button {
     text-decoration: underline;
   }
 }
+.copyright {
+  display: flex;
+  justify-content: center;
+  font-family: $font-family-small;
+  font-size: 0.8rem;
+  color: (var(--bg2));
+  padding-block: 0.5rem;
+}
 
 //------------------------------------------------------
 // Respinsive styles
@@ -967,6 +981,7 @@ button {
     transform: translateY(-5px);
   }
 }
+
 .order-confirm-logo {
   animation-name: logo-bounce;
   animation-duration: 900ms;

@@ -9,7 +9,8 @@ Mitt första projekt i min JavaScript-kurs: en liten onepage-webbshop där du ka
 
 ![Desktop view - product list](/screenshots/desktop-products.png)
 
-## Planering
+## Planering  :scroll:
+
 - Design, bildredigering i Figma
 - Ikoner Heroicons & Iconify
 - Flödeschema i FigJam
@@ -19,6 +20,7 @@ Mitt första projekt i min JavaScript-kurs: en liten onepage-webbshop där du ka
 ![Figjam flödeschema](/screenshots/figjam-flow.png)
 
 ## Funktioner :calling:
+
 - Bläddra bland minst 10 produkter (namn, pris, rating, kategori)
 - Filtrering på 3 kategorier
 - Sortera på namn, pris, rating och kategori
@@ -29,11 +31,13 @@ Mitt första projekt i min JavaScript-kurs: en liten onepage-webbshop där du ka
 - Få en orderbekräftelse-dialog med ETA
 - Växla mellan dark/light mode
 - Scroll to top button
+- Visuell feedback: varukorgs-”wiggle” när antal uppdateras + loggan “bounce” i orderbekräftelsen (med prefers-reduced-motion)
 
 ![Mobile view](/screenshots/mobile-cart-checkout.png) 
 
 
-## Tillgänglighet 
+## Tillgänglighet :duck: 
+
 Jag har löpande kollat Firefox och Lighthouse för att följa a11y-riktlinjer. Firefox har ett klagomål på mina `<dialog>` "Fokuserbara element bör ha interaktiv semantik" - dessa varningar ligger på `<h2>` och `<li>`, dock anser jag att navigeringen med tangentbord fungerar fint.
 Jag körde även en check på https://www.accessibilitychecker.org/ - hade svårt att tyda exakt vad som krävdes för 100%
 
@@ -58,7 +62,7 @@ Jag körde även en check på https://www.accessibilitychecker.org/ - hade svår
 
 ### Kör lokalt: `npm install` → `npm run dev`
 
-## Credits
+## Credits :love_letter: 
 
   - Ikoner: Heroicons & Iconify
   - Typsnitt: Dazzle Unicase | Poppins | Cherry Bomb One
@@ -73,19 +77,20 @@ Jag körde även en check på https://www.accessibilitychecker.org/ - hade svår
     - [Unsplash – Yoganovad](https://unsplash.com/@yoganovad) 
 
 
-## Utmaningar 
+## Utmaningar :rocket: 
 
 Det fanns såklart många utmaningar i det här projektet, JavaScript är otroligt knövligt och fantastiskt. Att jobba med templates i JS var helt nytt för mig, samma gäller att koppla ihop kedjor av händelser. Tidigare har jag bara arbetat med enklare funktioner t.ex. att lägga på addEventListener på knappar och dark mode så detta var verkligen en utmaning. Jag upplevde också att planeringen inte var lika straightforward som med en enklare sida. Att måla upp ett flöde var svårt när man inte riktigt har grepp på JavaScript och dess logik. 
 Mappstruktur och DRY är något jag vill bli bättre på.
 
-## Lärdomar 
+## Lärdomar :boom:
+
 - Att skriva pseudokod och att klura ut flöden och händelsekedjor är verkligen något jag kommer anamma i framtida projekt.
 - Leta i dokumentation och forum efter tips och information
 - Lägg mycket mer tid på planeringen, sätt färger och design tidigt i skedet och bestäm hur ett dark mode skulle se ut och sätt dess variabler redan från början. 
 - JavaScript är otroligt kraftfullt, allt är möjligt, bara man lär sig. 
 
 
-### Projekt av: Louise Sverkström 
+### Projekt av: Louise Sverkström :octocat:
 
 Tack för att du kikade förbi! 
 
