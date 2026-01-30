@@ -89,8 +89,10 @@ Mappstruktur och DRY är något jag vill bli bättre på.
 - Lägg mycket mer tid på planeringen, sätt färger och design tidigt i skedet och bestäm hur ett dark mode skulle se ut och sätt dess variabler redan från början. 
 - JavaScript är otroligt kraftfullt, allt är möjligt, bara man lär sig. 
 
+### Resurser 
+MDN, dokumentation, olika forumtrådar samt AI som bollplank vid felsökning och struktur.
 
-### Projekt av: Louise Sverkström :octocat:
+#### Projekt av: Louise Sverkström :octocat:
 
 Tack för att du kikade förbi! 
 
