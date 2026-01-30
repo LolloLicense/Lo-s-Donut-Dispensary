@@ -4,7 +4,8 @@
 Mitt första projekt i min JavaScript-kurs: en liten onepage-webbshop där du kan beställa donuts och få dem levererade till din dörr. Produktlista med produktnamn, pris, filtrering, sortering och rating. En fungerande varukorg, specialregler gällande bland annat rabatter/påslag. 
 
 🔗 Live demo: [Lo's Donut Dispensary](https://lollolicense.github.io/Lo-s-Donut-Dispensary/)
-📦 Repo : [LolloLicense] (https://github.com/LolloLicense/Lo-s-Donut-Dispensary)
+📦 Repo: [LolloLicense] (https://github.com/LolloLicense/Lo-s-Donut-Dispensary)
+
 
 ![Desktop view - header & hero](/screenshots/desktop-hero.png)
 
