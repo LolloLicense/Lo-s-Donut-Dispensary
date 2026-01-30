@@ -240,7 +240,7 @@ button {
     display: grid;
     justify-content: center;
     align-items: center;
-    padding: 2rem 2rem;
+    padding: 2rem 0;
     text-align: center;
 
     h2 {
@@ -261,6 +261,7 @@ button {
       color: $color-light;
       line-height: 1.1;
       font-size: 1rem;
+      max-width: 700px;
     }
 
     .filter-btns {
@@ -462,7 +463,7 @@ button {
     h4 {
       color: $color-pink;
       margin: 0 1rem 1rem 0;
-      max-width: 620px;
+      max-width: 700px;
     }
     .promo-cta {
       display: inline-flex;
@@ -813,8 +814,8 @@ button {
   background-size: cover;
   .site-footer-inner {
     display: grid;
-    padding: 3rem;
-    background-color: rgba($color-light, 0.8);
+    padding: 3rem 8rem 1rem 8rem;
+    background-color: rgba($color-light, 0.7);
   }
   .site-footer-address {
     line-height: 1.3;
@@ -830,7 +831,7 @@ button {
     }
 
     a {
-      color: $color-dark;
+      color: var(--bg2);
     }
   }
   .site-footer-contact-lists {
