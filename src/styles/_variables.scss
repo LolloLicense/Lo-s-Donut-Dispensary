@@ -1,6 +1,7 @@
 // Global styles
 
 // Colors
+$color-light-blue: #c1d8fd;
 $color-blue: #0b69fe;
 $color-light: #fefefe;
 $color-pink: #d40a6f;
@@ -13,6 +14,7 @@ $color-dark: #1e1e1e;
   --color-pink: #{$color-pink};
   --color-green: #{$color-green};
   --color-dark: #{$color-dark};
+  --color-light-blue: #{$color-light-blue};
 
   // LIGHT MODE COLORS
   --bg: var(--color-light);
@@ -23,6 +25,7 @@ $color-dark: #1e1e1e;
   --accent: var(--color-blue);
   --accent2: var(--color-pink);
   --accent3: var(--color-blue);
+  --accent4: var(--color-light-blue);
   --placeholder: rgba(11, 105, 254, 0.55);
 }
 //DARK MODE COLORS
@@ -35,6 +38,7 @@ $color-dark: #1e1e1e;
   --accent: var(--color-light);
   --accent2: var(--color-light);
   --accent3: var(--color-dark);
+  --accent4: var(--color-dark);
   --placeholder: rgba(254, 254, 254, 0.55);
 }
 
