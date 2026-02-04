@@ -47,20 +47,24 @@ export function startCheckoutTimer({ durationSec = 15 * 60, timerEl, timeEl, msg
 
     // gentle reminder that - your slow only 5min left
     if (remaining === 5 * 60 && timerEl) {
-      if (timerEl) timerEl.classList.add('is-warning');
+      timerEl.classList.add('is-warning');
       if (msgEl) {
         msgEl.hidden = false;
-        msgEl.textContent = 'Too slow — your order was cleared. Please try again.';
+        msgEl.textContent = 'Hurry — 5 minutes left before your order is cleared.';
       }
     }
 
     // GAME OVER - TO SLOW
     if (remaining <= 0) {
       clearInterval(id);
-      if (msgEl) msgEl.hidden = false;
+      if (msgEl) {
+        msgEl.hidden = false;
+        msgEl.textContent = 'Too slow — your order was cleared. Please try again.';
+      }
       if (onTimeout) onTimeout();
     }
   }, 1000);
 
+  
   return id;
 }

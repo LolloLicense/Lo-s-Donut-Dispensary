@@ -16,7 +16,7 @@ const products = [
     rating: 5,
     category: 'Vegan',
     img: './assets/images/image-2.png',
-    altText: 'White frosted donut with rainbow sprinkles and bluberryflavor',
+    altText: 'White frosted donut with rainbow sprinkles and blueberry flavor',
   },
   {
     name: 'Vanilla dots',

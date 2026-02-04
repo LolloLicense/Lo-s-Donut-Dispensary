@@ -37,7 +37,7 @@ function setFieldState(inputEl, isValid, hint = '') {
   //Marking correct state
   inputEl.setAttribute('aria-invalid', String(!isValid));
   // toggle invalid class on element
-  inputEl.closest('.field')?.classList.toggle('is-invalid', !isValid);
+  inputEl.closest('.field')?.classList.toggle('has-eroor', !isValid);
 
   //if nothing compares - abort mission
   if (!errEl) return;
